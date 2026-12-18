@@ -2,7 +2,7 @@ name: Auto-Publish & Deploy Portal Mozarlandia Goias
 
 on:
   schedule:
-    - cron: '15 17 * * 2,5' # Terças e Sextas 14:15 BRT (17:15 UTC) — escalonado
+    - cron: '25 */4 * * *' # A cada 4 horas (tempo real na nuvem, fora do minuto :00)
   workflow_dispatch:
   push:
     branches: [main]

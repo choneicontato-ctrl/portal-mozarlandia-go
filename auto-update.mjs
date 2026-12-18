@@ -1,98 +1,74 @@
 import fs from 'fs';
 
-const apiKey = process.env.GEMINI_API_KEY;
-if (!apiKey) {
-  console.log('GEMINI_API_KEY not set; skipping article generation.');
-  process.exit(0);
-}
-
 const file = 'articles.json';
 const articles = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
-const topics = [
-  'Pesca Esportiva em Mozarlândia e Região do Araguaia: O Que Levar e Melhores Épocas',
-  'Serviços Públicos e Órgãos Oficiais em Mozarlândia GO: Guia Prático para Moradores',
-  'Roteiro Regional: De Mozarlândia a Aruanã (55,9 km) e Araguapaz (38,4 km)',
-  'Guia de Compras Rurais em Mozarlândia: Equipamentos Agro, Cercas e Energia Solar',
-  'Hospedagem, Hotéis e Pousadas em Mozarlândia, Nova Crixás e São Miguel do Araguaia',
-  'Lagos, Parques, Praças e Lazer para Famílias em Mozarlândia GO'
+const today = new Date().toISOString().split('T')[0];
+
+const RSS_FEEDS = [
+  { source: 'Agência Brasil (EBC)', category: 'Brasil', url: 'https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml' },
+  { source: 'G1 Goiás', category: 'Goiás', url: 'https://g1.globo.com/rss/g1/goias/' },
+  { source: 'Agência Brasil — Economia', category: 'Economia', url: 'https://agenciabrasil.ebc.com.br/rss/economia/feed.xml' },
+  { source: 'Agência Brasil — Política', category: 'Política', url: 'https://agenciabrasil.ebc.com.br/rss/politica/feed.xml' },
 ];
 
-const CITIES = ['Mozarlândia', 'Araguapaz', 'Aruanã', 'Nova Crixás', 'Ceres', 'Goiás', 'São Miguel do Araguaia', 'Goiânia'];
-const THEMES = [
-  'Saúde, Farmácias e Postos de Saúde',
-  'Supermercados, Gás, Bancos e Correios',
-  'Agropecuária, Pet Shop e Pequenos Negócios (MEI)',
-  'Hotéis, Pousadas, Turismo e Pesca Esportiva',
-  'Lagos, Parques, Praças, Igrejas e Obras Sociais'
-];
+const stripHtml = (s = '') =>
+  String(s)
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 
-const matrixTopics = CITIES.flatMap((c) => THEMES.map((t) => `${t} em ${c} (GO)`));
-const scheduledTopic = [...topics, ...matrixTopics].find((t) => !articles.some((a) => a.topic === t));
-const isEvergreenMode = !scheduledTopic;
-const recentTitles = articles.map((a) => a.title).filter(Boolean).slice(0, 40);
-const nextTopic = scheduledTopic || `Guia Local Mozarlândia e Região (${new Date().toISOString().split('T')[0]})`;
+const makeSlug = (s = '') =>
+  String(s)
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 80);
 
-const prompt = isEvergreenMode
-  ? `Escolha 1 tema novo, útil e informativo em português do Brasil (500-650 palavras) sobre Mozarlândia (GO) ou cidades vizinhas (Araguapaz, Aruanã, Nova Crixás, Ceres, Goiás, São Miguel do Araguaia): serviços locais, pesca esportiva no Araguaia, agropecuária ou turismo regional.
-Evite repetir estes títulos recentes:
-${recentTitles.map((t, i) => `${i + 1}. ${t}`).join('\n')}
-Regras: NÃO invente nomes de empresas privadas, telefones, endereços ou preços. Retorne APENAS JSON válido com: "title", "slug", "description", "html" (apenas <h2>, <p>, <ul>, <li>).`
-  : `Escreva um guia informativo original e útil em português do Brasil (500-650 palavras) sobre: "${nextTopic}".
-Regras: NÃO invente nomes de empresas privadas, telefones, endereços ou preços. Retorne APENAS JSON válido com: "title", "slug", "description", "html" (apenas <h2>, <p>, <ul>, <li>).`;
+let added = 0;
 
-const RETRYABLE_STATUSES = new Set([429, 500, 502, 503, 504]);
+for (const feed of RSS_FEEDS) {
+  if (added >= 3) break;
+  try {
+    const res = await fetch(feed.url, { headers: { 'User-Agent': 'M1-Portal-Mozarlandia-RSS/1.0' } });
+    if (!res.ok) continue;
+    const xml = await res.text();
+    const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)].slice(0, 4);
 
-async function fetchGeminiWithRetry(url, options, maxRetries = 4) {
-  for (let attempt = 0; attempt <= maxRetries; attempt++) {
-    try {
-      console.log(`Gemini API attempt ${attempt + 1}/${maxRetries + 1}...`);
-      const res = await fetch(url, options);
-      if (res.ok) return res;
-      const errorBody = await res.text();
-      if (!RETRYABLE_STATUSES.has(res.status)) process.exit(0);
-      console.error(`Gemini API transient error (${res.status}) on attempt ${attempt + 1}/${maxRetries + 1}:`, errorBody);
-    } catch (err) {
-      console.error(`Gemini API network error on attempt ${attempt + 1}/${maxRetries + 1}:`, err?.message || err);
+    for (const m of items) {
+      if (added >= 3) break;
+      const block = m[1];
+      const title = stripHtml((block.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '');
+      const link = stripHtml((block.match(/<link>([\s\S]*?)<\/link>/i) || [])[1] || '');
+      const desc = stripHtml((block.match(/<description>([\s\S]*?)<\/description>/i) || [])[1] || '');
+      if (!title || !link) continue;
+
+      const slug = makeSlug(title);
+      if (!slug || articles.some((a) => a.slug === slug || a.sourceUrl === link)) continue;
+
+      articles.unshift({
+        topic: title,
+        slug,
+        title,
+        description: desc ? desc.slice(0, 220) : `${title} — ${feed.source}`,
+        category: feed.category,
+        source: feed.source,
+        sourceUrl: link,
+        html: `<p>${desc || title}</p><p><strong>Fonte oficial:</strong> <a href="${link}" target="_blank" rel="noopener nofollow">${feed.source} — ler matéria completa na fonte →</a></p>`,
+        publishedAt: today,
+      });
+      added++;
+      console.log(`Imported real RSS news [${feed.source}]: ${slug}`);
     }
-    if (attempt < maxRetries) {
-      const delayMs = 5000 * (2 ** attempt);
-      await new Promise((r) => setTimeout(r, delayMs));
-    }
+  } catch (err) {
+    console.warn(`RSS warning [${feed.url}]:`, err?.message || err);
   }
-  process.exit(0);
 }
 
-const res = await fetchGeminiWithRetry(
-  `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
-  {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: { responseMimeType: 'application/json' }
-    })
-  }
-);
-
-const raw = (await res.json())?.candidates?.[0]?.content?.parts?.[0]?.text;
-if (!raw) process.exit(0);
-
-const parsed = JSON.parse(raw);
-const slug = String(parsed.slug || nextTopic)
-  .toLowerCase()
-  .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-  .replace(/[^a-z0-9]+/g, '-')
-  .replace(/^-|-$/g, '');
-
-if (!articles.some((a) => a.slug === slug)) {
-  articles.unshift({
-    topic: nextTopic,
-    slug,
-    title: parsed.title || nextTopic,
-    description: parsed.description || nextTopic,
-    html: parsed.html || '',
-    publishedAt: new Date().toISOString().split('T')[0]
-  });
-  fs.writeFileSync(file, JSON.stringify(articles, null, 2));
-  console.log('Generated new Mozarlândia guide:', slug);
+if (added > 0) {
+  fs.writeFileSync(file, JSON.stringify(articles.slice(0, 120), null, 2));
+  console.log(`Saved ${added} new real RSS news items.`);
+} else {
+  console.log('No new RSS items found in this cycle.');
 }
