@@ -91,62 +91,68 @@ const articles = rawArticles.map((a, idx) => {
 const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#CC0000"/><text x="32" y="43" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="30" fill="#FFFFFF" letter-spacing="-1">M1</text></svg>\n`;
 fs.writeFileSync(path.join(outDir, 'favicon.svg'), faviconSvg);
 
-const css = `:root{--primary:#CC0000;--secondary:#A80000;--bg:#FFFFFF;--surface:#FFFFFF;--text:#171717;--muted:#666666;--border:#E5E5E5;--soft:#F5F5F5;}
-*{box-sizing:border-box}body{margin:0;font-family:'Inter',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+const css = `:root{--primary:#C4170C;--secondary:#A61108;--bg:#FFFFFF;--surface:#FFFFFF;--text:#171717;--muted:#666666;--border:#E5E5E5;--soft:#F5F5F5;}
+*{box-sizing:border-box}body{margin:0;font-family:'Inter',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.container{max-width:1200px;margin:0 auto;padding:0 16px}
-.utility-bar{background:#FFFFFF;border-bottom:1px solid var(--border);font-size:.8rem;color:var(--muted)}
-.utility-inner{display:flex;justify-content:space-between;align-items:center;padding:6px 16px;gap:12px;flex-wrap:wrap}
-.utility-links{display:flex;gap:14px;flex-wrap:wrap}.utility-links a{text-decoration:none;font-weight:600}.utility-links a:hover{color:var(--primary)}
+.container{max-width:1240px;margin:0 auto;padding:0 16px}
+.utility-bar{background:#FFFFFF;border-bottom:1px solid var(--border);font-size:.78rem;color:var(--muted)}
+.utility-inner{display:flex;justify-content:space-between;align-items:center;padding:5px 16px;gap:12px;flex-wrap:wrap}
+.utility-links{display:flex;gap:14px;flex-wrap:wrap}.utility-links a{text-decoration:none;font-weight:700;color:#444}.utility-links a:hover{color:var(--primary)}
 .main-header{background:var(--primary);color:#FFFFFF;min-height:84px;display:flex;align-items:center}
-.header-grid{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 16px;width:100%;flex-wrap:wrap}
+.header-grid{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:12px 16px;width:100%;flex-wrap:wrap}
 .brand-left{display:flex;align-items:center;gap:14px}
-.menu-btn{background:transparent;border:0;color:#fff;padding:6px 8px;font-weight:700;font-size:.86rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.m1-logo{display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:2.4rem;letter-spacing:-1.5px;color:#FFFFFF;text-decoration:none;line-height:1}
-.brand-sep{width:1px;height:36px;background:rgba(255,255,255,.35)}
-.brand-center{text-align:left}
-.brand-title{margin:0;font-size:clamp(1.1rem,2vw,1.45rem);font-weight:800;color:#fff;line-height:1.15}
-.brand-slogan{font-size:.72rem;font-weight:600;letter-spacing:.8px;color:rgba(255,255,255,.9)}
-.header-right{display:flex;align-items:center;gap:14px;margin-left:auto}
-.search-form{display:flex;background:#fff;border-radius:999px;overflow:hidden;padding:2px 6px}
-.search-form input{border:0;padding:8px 12px;font-size:.88rem;min-width:210px;outline:none;color:var(--text)}
-.search-form button{background:transparent;color:#666;border:0;padding:0 10px;font-weight:700;cursor:pointer;font-size:.85rem}
-.header-weather{display:flex;align-items:center;gap:8px;color:#fff;font-size:.85rem;line-height:1.15;white-space:nowrap}
-.header-weather strong{font-size:1.1rem;display:block}
-.nav-bar{background:var(--secondary);position:sticky;top:0;z-index:40;box-shadow:0 2px 6px rgba(0,0,0,.12)}
-.nav-scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 16px}
+.menu-btn{background:transparent;border:0;color:#fff;padding:6px 8px;font-weight:800;font-size:.82rem;cursor:pointer;display:flex;align-items:center;gap:6px;letter-spacing:.5px}
+.m1-logo{display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:2.6rem;letter-spacing:-2px;color:#FFFFFF;text-decoration:none;line-height:1;padding-right:14px;border-right:1px solid rgba(255,255,255,.35)}
+.brand-text{display:flex;flex-direction:column}
+.brand-title{margin:0;font-size:1.35rem;font-weight:800;color:#fff;line-height:1.1}
+.brand-slogan{font-size:.78rem;font-weight:500;color:rgba(255,255,255,.9)}
+.header-right{display:flex;align-items:center;gap:18px}
+.search-form{display:flex;align-items:center;background:#fff;border-radius:999px;padding:0 14px;height:38px;min-width:250px}
+.search-form input{border:0;padding:6px 8px;font-size:.88rem;width:100%;outline:none;color:var(--text);background:transparent}
+.search-form button{background:transparent;border:0;color:var(--primary);font-weight:800;cursor:pointer;font-size:.9rem;padding:0}
+.weather-hdr{display:flex;align-items:center;gap:8px;color:#fff;line-height:1.1}
+.weather-temp{font-size:1.35rem;font-weight:800}
+.weather-city{font-size:.7rem;opacity:.92}
+.nav-bar{background:var(--secondary);position:sticky;top:0;z-index:40;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.nav-scroll{display:flex;align-items:center;overflow-x:auto;scrollbar-width:none;padding:0 16px}
 .nav-scroll::-webkit-scrollbar{display:none}
-.nav-scroll a{color:#fff;text-decoration:none;font-weight:700;font-size:.84rem;padding:11px 12px;white-space:nowrap;border-bottom:2px solid transparent}
-.nav-scroll a:hover{background:rgba(255,255,255,.1);border-bottom-color:#fff}
-.hero-grid{display:grid;grid-template-columns:1.45fr 1fr 300px;gap:20px;margin:20px 0;align-items:start}
-.lead-story{position:relative;border-radius:6px;overflow:hidden;border:1px solid var(--border);background:#111}
-.lead-story img{width:100%;height:390px;object-fit:cover;display:block;opacity:.78}
-.lead-overlay{position:absolute;inset:auto 0 0;padding:24px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.88))}
-.ed-tag{display:inline-block;background:var(--primary);color:#fff;font-size:.72rem;font-weight:800;padding:3px 8px;border-radius:3px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
-.lead-overlay h2{margin:0 0 8px;color:#fff;font-size:clamp(1.25rem,2.2vw,1.7rem);line-height:1.2}
-.lead-overlay p{margin:0;color:#e5e5e5;font-size:.9rem}
+.nav-scroll a{color:#fff;text-decoration:none;font-weight:700;font-size:.8rem;padding:10px 13px;white-space:nowrap;border-right:1px solid rgba(255,255,255,.15);text-transform:uppercase;letter-spacing:.3px}
+.nav-scroll a:last-child{border-right:0}
+.nav-scroll a:hover{background:rgba(0,0,0,.15)}
+.hero-grid{display:grid;grid-template-columns:1.45fr 1fr 290px;gap:18px;margin:18px 0;align-items:start}
+.lead-story{position:relative;border-radius:6px;overflow:hidden;background:#111;display:block;text-decoration:none}
+.lead-story img{width:100%;height:405px;object-fit:cover;display:block;opacity:.82;transition:transform .35s}
+.lead-story:hover img{transform:scale(1.02)}
+.lead-overlay{position:absolute;inset:auto 0 0;padding:22px;background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.88) 75%)}
+.ed-tag{display:inline-block;background:var(--primary);color:#fff;font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:3px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.lead-overlay h2{margin:0 0 8px;color:#fff;font-size:clamp(1.3rem,2.2vw,1.72rem);line-height:1.18;font-weight:800}
+.lead-overlay p{margin:0 0 8px;color:#e5e5e5;font-size:.88rem;line-height:1.4}
 .sec-list{display:flex;flex-direction:column;gap:14px}
-.sec-item{display:grid;grid-template-columns:110px 1fr;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--border);text-decoration:none}
-.sec-item img{width:110px;height:78px;object-fit:cover;border-radius:4px}
-.sec-item h3{margin:2px 0 4px;font-size:.98rem;line-height:1.28;color:var(--text)}
+.sec-item{display:grid;grid-template-columns:140px 1fr;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--border);text-decoration:none;align-items:start}
+.sec-item:last-child{border-bottom:0;padding-bottom:0}
+.sec-item img{width:140px;height:94px;object-fit:cover;border-radius:4px;display:block}
+.sec-cat{font-size:.72rem;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:.4px;display:block;margin-bottom:3px}
+.sec-item h3{margin:0 0 6px;font-size:1rem;line-height:1.25;color:var(--text);font-weight:800}
 .sec-item:hover h3{color:var(--primary)}
-.sidebar-box{border:1px solid var(--border);border-radius:6px;padding:16px;background:#fff;margin-bottom:16px}
-.sidebar-title{margin:0 0 12px;font-size:1rem;font-weight:800;color:var(--primary);border-bottom:2px solid var(--primary);padding-bottom:6px;text-transform:uppercase}
-.rank-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);text-decoration:none;align-items:flex-start}
-.rank-num{font-weight:900;font-size:1.2rem;color:var(--primary);min-width:20px;line-height:1.1}
-.rank-item span{font-size:.9rem;font-weight:600;color:var(--text)}.rank-item:hover span{color:var(--primary)}
-.section-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--primary);padding-bottom:6px;margin:28px 0 14px}
-.section-head h2{margin:0;font-size:1.15rem;font-weight:800;color:var(--text);text-transform:uppercase}
-.news-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-@media(max-width:1024px){.news-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:640px){.news-grid{grid-template-columns:1fr}}
+.sidebar-box{border:1px solid var(--border);border-radius:6px;padding:14px 16px;background:#fff;margin-bottom:14px}
+.sidebar-title{margin:0 0 10px;font-size:.95rem;font-weight:800;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:6px;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.rank-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);text-decoration:none;align-items:flex-start}
+.rank-item:last-child{border-bottom:0;padding-bottom:0}
+.rank-num{font-weight:900;font-size:1.15rem;color:var(--primary);min-width:18px;line-height:1.1}
+.rank-item span:last-child{font-size:.86rem;font-weight:700;color:var(--text);line-height:1.3}.rank-item:hover span:last-child{color:var(--primary)}
+.m1-promo-box{background:var(--primary);color:#fff;border-radius:6px;padding:18px;text-align:center}
+.m1-promo-box .m1-big{font-size:2.4rem;font-weight:900;letter-spacing:-1.5px;line-height:1}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.section-head h2{margin:0;font-size:1.05rem;font-weight:800;color:var(--text);text-transform:uppercase;border-left:4px solid var(--primary);padding-left:8px}
+.news-grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .news-card{border:1px solid var(--border);border-radius:6px;overflow:hidden;background:#fff;text-decoration:none;display:flex;flex-direction:column}
-.news-thumb{position:relative}
-.news-card img{width:100%;height:130px;object-fit:cover;display:block}
+.news-thumb{position:relative;height:135px;overflow:hidden}
+.news-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .news-thumb .ed-tag{position:absolute;left:8px;bottom:8px;margin:0}
-.news-card-body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
-.news-card h3{margin:0;font-size:.98rem;line-height:1.3;color:var(--text)}.news-card:hover h3{color:var(--primary)}
-.ad-banner{background:var(--soft);border:1px solid var(--border);border-left:5px solid var(--primary);padding:18px 22px;margin:24px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-radius:4px}
+.news-card-body{padding:10px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.news-card h3{margin:0;font-size:.9rem;line-height:1.3;color:var(--text);font-weight:700}.news-card:hover h3{color:var(--primary)}
+.ad-banner{background:var(--soft);border:1px solid var(--border);border-left:5px solid var(--primary);padding:16px 20px;margin:20px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-radius:4px}
 .btn{display:inline-block;background:var(--primary);color:#fff;padding:9px 15px;border-radius:4px;text-decoration:none;font-weight:700;font-size:.86rem;border:0;cursor:pointer}
 .btn:hover{background:var(--secondary)}
 .btn-outline{background:#fff;color:var(--primary);border:1px solid var(--primary)}
@@ -156,7 +162,8 @@ a{color:inherit}
 .site-footer{background:#171717;color:#d4d4d4;margin-top:42px;padding:28px 0;font-size:.86rem}
 .footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 .footer-links{display:flex;gap:14px;flex-wrap:wrap}.footer-links a{color:#e5e5e5;text-decoration:none}
-@media(max-width:980px){.hero-grid{grid-template-columns:1fr}.header-grid{grid-template-columns:1fr;text-align:center}.brand-left{justify-content:center}.search-form{justify-content:center}}`;
+@media(max-width:1050px){.hero-grid{grid-template-columns:1fr}.news-grid-5{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.news-grid-5{grid-template-columns:1fr}.search-form{min-width:100%}}`;
 
 fs.writeFileSync(path.join(outDir, 'styles.css'), css);
 
@@ -203,18 +210,23 @@ const layout = (title, desc, canonicalPath, bodyHtml, extraHead = '') => `<!DOCT
       <div class="brand-left">
         <button type="button" class="menu-btn" onclick="document.getElementById('navBar').scrollIntoView({behavior:'smooth'})">☰ MENU</button>
         <a href="/" class="m1-logo" aria-label="M1 Portal Mozarlândia Goiás">M1</a>
-        <div class="brand-sep"></div>
-        <div class="brand-center">
+        <div class="brand-text">
           <div class="brand-title">Portal Mozarlândia Goiás</div>
-          <div class="brand-slogan">INFORMAÇÃO EM TEMPO REAL</div>
+          <div class="brand-slogan">Informação em tempo real!</div>
         </div>
       </div>
       <div class="header-right">
-        <form class="search-form" onsubmit="event.preventDefault();window.location.href='/#busca?q='+encodeURIComponent(document.getElementById('qInput').value);">
+        <form class="search-form" onsubmit="event.preventDefault();window.location.href='/#ultimas';">
           <input type="search" id="qInput" placeholder="Buscar notícias...">
           <button type="submit">🔍</button>
         </form>
-        <div class="header-weather"><span>☀️</span><div><strong id="clima-header">--°C</strong><small>Mozarlândia - GO</small></div></div>
+        <div class="weather-hdr">
+          <span style="font-size:1.5rem;">⛅</span>
+          <div>
+            <div class="weather-temp" id="clima-hdr-temp">--°C</div>
+            <div class="weather-city">Mozarlândia - GO</div>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -254,11 +266,11 @@ const layout = (title, desc, canonicalPath, bodyHtml, extraHead = '') => `<!DOCT
         .then(function(r){return r.json();})
         .then(function(d){
           if(d&&d.current&&typeof d.current.temperature_2m==='number'){
-            var temp=Math.round(d.current.temperature_2m)+'°C';
-            var txt='Mozarlândia - GO: '+temp+' (tempo real)';
+            var deg=Math.round(d.current.temperature_2m)+'°C';
+            var txt='Mozarlândia - GO: '+deg+' (tempo real)';
             var el=document.getElementById('clima-topo'); if(el) el.textContent=txt;
-            var hdr=document.getElementById('clima-header'); if(hdr) hdr.textContent=temp;
-            var card=document.getElementById('clima-card'); if(card) card.textContent=temp+' agora em Mozarlândia - GO';
+            var hdr=document.getElementById('clima-hdr-temp'); if(hdr) hdr.textContent=deg;
+            var card=document.getElementById('clima-card'); if(card) card.textContent=deg+' agora em Mozarlândia - GO';
           }
         }).catch(function(){});
       document.addEventListener('click',function(e){
@@ -297,24 +309,16 @@ const homeBody = `
         <a href="/${a.slug}" class="sec-item">
           <img src="${esc(a.image)}" alt="${esc(a.title)}">
           <div>
-            <span class="ed-tag" style="margin-bottom:4px;">${esc(a.category)}</span>
+            <span class="sec-cat">${esc(a.category)}</span>
             <h3>${esc(a.title)}</h3>
-            <small style="color:var(--muted);">${esc(a.publishedAt)}</small>
+            <small style="color:var(--muted);">🕒 ${esc(a.publishedAt)} · ${esc(a.source)}</small>
           </div>
         </a>
       `).join('')}
-      <a href="/cidades/mozarlandia" class="sec-item">
-        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400&q=80" alt="Serviços de Mozarlândia">
-        <div>
-          <span class="ed-tag" style="margin-bottom:4px;">UTILIDADE PÚBLICA</span>
-          <h3>Guia de Serviços de Mozarlândia no Google Maps (16 categorias)</h3>
-          <small style="color:var(--muted);">Atualizado hoje</small>
-        </div>
-      </a>
     </div>
     <aside>
       <div class="sidebar-box">
-        <h3 class="sidebar-title">Mais Lidas</h3>
+        <h3 class="sidebar-title">📊 MAIS LIDAS</h3>
         ${articles.slice(0, 5).map((a, i) => `
           <a href="/${a.slug}" class="rank-item">
             <span class="rank-num">${i + 1}</span>
@@ -322,24 +326,16 @@ const homeBody = `
           </a>
         `).join('')}
       </div>
-      <div class="sidebar-box">
-        <h3 class="sidebar-title">Previsão do Tempo</h3>
-        <p id="clima-card" style="margin:0;font-weight:700;color:var(--text);">Consultando estação meteorológica...</p>
-        <small style="color:var(--muted);">Dados reais via Open-Meteo · Mozarlândia - GO</small>
+      <div class="m1-promo-box">
+        <div class="m1-big">M1</div>
+        <div style="font-weight:800;font-size:.95rem;margin-top:4px;">Portal Mozarlândia Goiás</div>
+        <div style="font-size:.78rem;opacity:.9;">Informação em tempo real!</div>
       </div>
     </aside>
   </section>
 
-  <section class="ad-banner">
-    <div>
-      <strong style="color:var(--primary);font-size:1.05rem;">ANUNCIE AQUI NO PORTAL M1 MOZARLANDIA</strong><br>
-      <small style="color:var(--muted);">Sua empresa, loja agro ou pousada em destaque para toda a região do Araguaia.</small>
-    </div>
-    <a class="btn" href="/cadastrar">Anunciar / Cadastrar Negócio →</a>
-  </section>
-
-  <div class="section-head"><h2>Últimas Notícias</h2><a href="/editorias/mozarlandia" style="color:var(--primary);font-weight:700;font-size:.86rem;text-decoration:none;">Ver todas as notícias →</a></div>
-  <div class="news-grid">
+  <div class="section-head" id="ultimas"><h2>ÚLTIMAS NOTÍCIAS</h2><a href="/editorias/mozarlandia" style="color:var(--primary);font-weight:700;font-size:.82rem;text-decoration:none;">Ver todas as notícias →</a></div>
+  <div class="news-grid-5">
     ${articles.slice(0, 5).map((a) => `
       <a href="/${a.slug}" class="news-card">
         <div class="news-thumb">
@@ -348,7 +344,6 @@ const homeBody = `
         </div>
         <div class="news-card-body">
           <h3>${esc(a.title)}</h3>
-          <small style="color:var(--muted);margin-top:auto;">${esc(a.publishedAt)} · ${esc(a.source)}</small>
         </div>
       </a>
     `).join('')}
