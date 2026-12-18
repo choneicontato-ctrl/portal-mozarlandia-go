@@ -98,17 +98,21 @@ a{color:inherit}
 .utility-bar{background:#FFFFFF;border-bottom:1px solid var(--border);font-size:.8rem;color:var(--muted)}
 .utility-inner{display:flex;justify-content:space-between;align-items:center;padding:6px 16px;gap:12px;flex-wrap:wrap}
 .utility-links{display:flex;gap:14px;flex-wrap:wrap}.utility-links a{text-decoration:none;font-weight:600}.utility-links a:hover{color:var(--primary)}
-.main-header{background:var(--primary);color:#FFFFFF;min-height:104px;display:flex;align-items:center}
-.header-grid{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;padding:12px 16px;width:100%}
+.main-header{background:var(--primary);color:#FFFFFF;min-height:84px;display:flex;align-items:center}
+.header-grid{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 16px;width:100%;flex-wrap:wrap}
 .brand-left{display:flex;align-items:center;gap:14px}
-.menu-btn{background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;padding:7px 11px;border-radius:4px;font-weight:700;font-size:.82rem;cursor:pointer}
-.m1-logo{display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:2.35rem;letter-spacing:-1.5px;color:#FFFFFF;text-decoration:none;line-height:1}
-.brand-center{text-align:center}
-.brand-title{margin:0;font-size:clamp(1.2rem,2.4vw,1.75rem);font-weight:800;color:#fff;line-height:1.15}
-.brand-slogan{font-size:.75rem;font-weight:700;letter-spacing:1.6px;color:rgba(255,255,255,.92);text-transform:uppercase}
-.search-form{display:flex;background:#fff;border-radius:4px;overflow:hidden;border:1px solid rgba(0,0,0,.1)}
-.search-form input{border:0;padding:9px 12px;font-size:.9rem;min-width:200px;outline:none;color:var(--text)}
-.search-form button{background:#A80000;color:#fff;border:0;padding:0 14px;font-weight:700;cursor:pointer;font-size:.85rem}
+.menu-btn{background:transparent;border:0;color:#fff;padding:6px 8px;font-weight:700;font-size:.86rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.m1-logo{display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:2.4rem;letter-spacing:-1.5px;color:#FFFFFF;text-decoration:none;line-height:1}
+.brand-sep{width:1px;height:36px;background:rgba(255,255,255,.35)}
+.brand-center{text-align:left}
+.brand-title{margin:0;font-size:clamp(1.1rem,2vw,1.45rem);font-weight:800;color:#fff;line-height:1.15}
+.brand-slogan{font-size:.72rem;font-weight:600;letter-spacing:.8px;color:rgba(255,255,255,.9)}
+.header-right{display:flex;align-items:center;gap:14px;margin-left:auto}
+.search-form{display:flex;background:#fff;border-radius:999px;overflow:hidden;padding:2px 6px}
+.search-form input{border:0;padding:8px 12px;font-size:.88rem;min-width:210px;outline:none;color:var(--text)}
+.search-form button{background:transparent;color:#666;border:0;padding:0 10px;font-weight:700;cursor:pointer;font-size:.85rem}
+.header-weather{display:flex;align-items:center;gap:8px;color:#fff;font-size:.85rem;line-height:1.15;white-space:nowrap}
+.header-weather strong{font-size:1.1rem;display:block}
 .nav-bar{background:var(--secondary);position:sticky;top:0;z-index:40;box-shadow:0 2px 6px rgba(0,0,0,.12)}
 .nav-scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 16px}
 .nav-scroll::-webkit-scrollbar{display:none}
@@ -133,9 +137,13 @@ a{color:inherit}
 .rank-item span{font-size:.9rem;font-weight:600;color:var(--text)}.rank-item:hover span{color:var(--primary)}
 .section-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--primary);padding-bottom:6px;margin:28px 0 14px}
 .section-head h2{margin:0;font-size:1.15rem;font-weight:800;color:var(--text);text-transform:uppercase}
-.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.news-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+@media(max-width:1024px){.news-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.news-grid{grid-template-columns:1fr}}
 .news-card{border:1px solid var(--border);border-radius:6px;overflow:hidden;background:#fff;text-decoration:none;display:flex;flex-direction:column}
-.news-card img{width:100%;height:155px;object-fit:cover;display:block}
+.news-thumb{position:relative}
+.news-card img{width:100%;height:130px;object-fit:cover;display:block}
+.news-thumb .ed-tag{position:absolute;left:8px;bottom:8px;margin:0}
 .news-card-body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
 .news-card h3{margin:0;font-size:.98rem;line-height:1.3;color:var(--text)}.news-card:hover h3{color:var(--primary)}
 .ad-banner{background:var(--soft);border:1px solid var(--border);border-left:5px solid var(--primary);padding:18px 22px;margin:24px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-radius:4px}
@@ -195,15 +203,19 @@ const layout = (title, desc, canonicalPath, bodyHtml, extraHead = '') => `<!DOCT
       <div class="brand-left">
         <button type="button" class="menu-btn" onclick="document.getElementById('navBar').scrollIntoView({behavior:'smooth'})">☰ MENU</button>
         <a href="/" class="m1-logo" aria-label="M1 Portal Mozarlândia Goiás">M1</a>
+        <div class="brand-sep"></div>
+        <div class="brand-center">
+          <div class="brand-title">Portal Mozarlândia Goiás</div>
+          <div class="brand-slogan">INFORMAÇÃO EM TEMPO REAL</div>
+        </div>
       </div>
-      <div class="brand-center">
-        <div class="brand-title">Portal Mozarlândia Goiás</div>
-        <div class="brand-slogan">INFORMAÇÃO EM TEMPO REAL</div>
+      <div class="header-right">
+        <form class="search-form" onsubmit="event.preventDefault();window.location.href='/#busca?q='+encodeURIComponent(document.getElementById('qInput').value);">
+          <input type="search" id="qInput" placeholder="Buscar notícias...">
+          <button type="submit">🔍</button>
+        </form>
+        <div class="header-weather"><span>☀️</span><div><strong id="clima-header">--°C</strong><small>Mozarlândia - GO</small></div></div>
       </div>
-      <form class="search-form" onsubmit="event.preventDefault();window.location.href='/#busca?q='+encodeURIComponent(document.getElementById('qInput').value);">
-        <input type="search" id="qInput" placeholder="Buscar notícias ou serviços...">
-        <button type="submit">Buscar</button>
-      </form>
     </div>
   </header>
   <nav class="nav-bar" id="navBar">
@@ -242,9 +254,11 @@ const layout = (title, desc, canonicalPath, bodyHtml, extraHead = '') => `<!DOCT
         .then(function(r){return r.json();})
         .then(function(d){
           if(d&&d.current&&typeof d.current.temperature_2m==='number'){
-            var txt='Mozarlândia - GO: '+Math.round(d.current.temperature_2m)+'°C (tempo real)';
+            var temp=Math.round(d.current.temperature_2m)+'°C';
+            var txt='Mozarlândia - GO: '+temp+' (tempo real)';
             var el=document.getElementById('clima-topo'); if(el) el.textContent=txt;
-            var card=document.getElementById('clima-card'); if(card) card.textContent=Math.round(d.current.temperature_2m)+'°C agora em Mozarlândia - GO';
+            var hdr=document.getElementById('clima-header'); if(hdr) hdr.textContent=temp;
+            var card=document.getElementById('clima-card'); if(card) card.textContent=temp+' agora em Mozarlândia - GO';
           }
         }).catch(function(){});
       document.addEventListener('click',function(e){
@@ -324,13 +338,15 @@ const homeBody = `
     <a class="btn" href="/cadastrar">Anunciar / Cadastrar Negócio →</a>
   </section>
 
-  <div class="section-head"><h2>Últimas Notícias e Guias</h2><a href="/editorias/mozarlandia" style="color:var(--primary);font-weight:700;font-size:.86rem;text-decoration:none;">Ver tudo →</a></div>
+  <div class="section-head"><h2>Últimas Notícias</h2><a href="/editorias/mozarlandia" style="color:var(--primary);font-weight:700;font-size:.86rem;text-decoration:none;">Ver todas as notícias →</a></div>
   <div class="news-grid">
-    ${articles.slice(0, 8).map((a) => `
+    ${articles.slice(0, 5).map((a) => `
       <a href="/${a.slug}" class="news-card">
-        <img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy">
+        <div class="news-thumb">
+          <img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy">
+          <span class="ed-tag">${esc(a.category)}</span>
+        </div>
         <div class="news-card-body">
-          <span class="ed-tag" style="align-self:flex-start;">${esc(a.category)}</span>
           <h3>${esc(a.title)}</h3>
           <small style="color:var(--muted);margin-top:auto;">${esc(a.publishedAt)} · ${esc(a.source)}</small>
         </div>
