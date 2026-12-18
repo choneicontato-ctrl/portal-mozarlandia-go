@@ -72,8 +72,8 @@ const RSS_FEEDS = [
 
 const FALLBACK_POOLS = {
   Mozarlândia: [
+    '/assets/mozarlandia-capa.jpg',
     'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900&q=82',
-    'https://images.unsplash.com/photo-1595880500386-4b338230242f?w=900&q=82',
     'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=900&q=82',
   ],
   Goiás: [

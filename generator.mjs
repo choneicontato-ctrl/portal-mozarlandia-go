@@ -25,7 +25,7 @@ const makePescaUrl = (medium, campaign) =>
   `${PESCADOR_BASE}?utm_source=portal_mozarlandia&utm_medium=${encodeURIComponent(medium)}&utm_campaign=${encodeURIComponent(campaign)}`;
 
 const EDITORIAS = [
-  { slug: 'mozarlandia', name: 'Mozarlândia', img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900&q=82' },
+  { slug: 'mozarlandia', name: 'Mozarlândia', img: '/assets/mozarlandia-capa.jpg' },
   { slug: 'goias', name: 'Goiás', img: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=900&q=82' },
   { slug: 'politica', name: 'Política', img: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=900&q=82' },
   { slug: 'economia', name: 'Economia', img: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900&q=82' },
@@ -71,6 +71,12 @@ const SERVICE_CATS = [
 const outDir = path.join(process.cwd(), 'dist');
 fs.mkdirSync(path.join(outDir, 'cidades'), { recursive: true });
 fs.mkdirSync(path.join(outDir, 'editorias'), { recursive: true });
+fs.mkdirSync(path.join(outDir, 'assets'), { recursive: true });
+if (fs.existsSync(path.join(process.cwd(), 'assets'))) {
+  for (const f of fs.readdirSync(path.join(process.cwd(), 'assets'))) {
+    fs.copyFileSync(path.join(process.cwd(), 'assets', f), path.join(outDir, 'assets', f));
+  }
+}
 
 const esc = (s = '') =>
   String(s)
@@ -107,7 +113,10 @@ function formatRelativePt(isoOrDate) {
 }
 
 // Inline SVG for the signature slanted Green + Golden-Yellow M1 emblem with curved leaf swoosh
-function renderM1EmblemSvg(uid = 'hdr', width = 104, height = 46) {
+function renderM1EmblemSvg(uid = 'hdr', width = 104, height = 46, onLight = false) {
+  const mStroke = onLight ? '#065F24' : '#FFFFFF';
+  const oneStroke = onLight ? '#C97A00' : '#FFF7CC';
+  const shadowOpacity = onLight ? '0.26' : '0.36';
   return `<svg class="m1-emblem-svg" width="${width}" height="${height}" viewBox="0 0 156 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <linearGradient id="mGreen_${uid}" x1="0" y1="4" x2="0" y2="62" gradientUnits="userSpaceOnUse">
@@ -116,9 +125,9 @@ function renderM1EmblemSvg(uid = 'hdr', width = 104, height = 46) {
         <stop offset="100%" stop-color="#076B29"/>
       </linearGradient>
       <linearGradient id="mGold_${uid}" x1="0" y1="4" x2="0" y2="62" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#FFF066"/>
-        <stop offset="45%" stop-color="#FFD000"/>
-        <stop offset="100%" stop-color="#E59400"/>
+        <stop offset="0%" stop-color="#FFE84D"/>
+        <stop offset="45%" stop-color="#FFC800"/>
+        <stop offset="100%" stop-color="#DF8900"/>
       </linearGradient>
       <linearGradient id="mSwoosh_${uid}" x1="48" y1="58" x2="122" y2="24" gradientUnits="userSpaceOnUse">
         <stop offset="0%" stop-color="#0B7A31"/>
@@ -126,14 +135,14 @@ function renderM1EmblemSvg(uid = 'hdr', width = 104, height = 46) {
         <stop offset="100%" stop-color="#FFD400"/>
       </linearGradient>
       <filter id="mShadow_${uid}" x="-10%" y="-10%" width="125%" height="130%">
-        <feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.34"/>
+        <feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#000000" flood-opacity="${shadowOpacity}"/>
       </filter>
     </defs>
     <g filter="url(#mShadow_${uid})">
       <!-- Bold slanted M in Goiás green -->
-      <path d="M9 60L24 8H45L53 36L72 8H93L78 60H60L70 25L51 53H40L33 25L23 60H9Z" fill="url(#mGreen_${uid})" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M9 60L24 8H45L53 36L72 8H93L78 60H60L70 25L51 53H40L33 25L23 60H9Z" fill="url(#mGreen_${uid})" stroke="${mStroke}" stroke-width="1.3" stroke-linejoin="round"/>
       <!-- Bold slanted 1 in golden yellow -->
-      <path d="M112 8H132L117 60H97L108 22L97 26L100 14L112 8Z" fill="url(#mGold_${uid})" stroke="#FFF7CC" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M112 8H132L117 60H97L108 22L97 26L100 14L112 8Z" fill="url(#mGold_${uid})" stroke="${oneStroke}" stroke-width="1.2" stroke-linejoin="round"/>
       <!-- Curved green-to-gold leaf swoosh bridging M and 1 -->
       <path d="M46 61C63 45 84 35 110 31C91 41 74 52 60 63C55 63 50 62 46 61Z" fill="url(#mSwoosh_${uid})"/>
     </g>
@@ -504,14 +513,13 @@ a{color:inherit}
 /* Lead Story */
 .lead-story{
   position:relative;
-  border-radius:4px;
+  border-radius:3px;
   overflow:hidden;
   background:#0F172A;
   display:block;
   text-decoration:none;
   height:376px;
-  border:1px solid rgba(0,0,0,.08);
-  box-shadow:0 1px 3px rgba(0,0,0,.06);
+  box-shadow:0 1px 4px rgba(0,0,0,.08);
 }
 .lead-story img{
   width:100%;
@@ -1258,7 +1266,7 @@ const homeBody = `
           <path d="M0 36C110 14 205 6 300 10V18C205 14 115 24 0 48V36Z" fill="#FFD000"/>
         </svg>
         <div class="m1-scenic-content">
-          ${renderM1EmblemSvg('card', 118, 52)}
+          ${renderM1EmblemSvg('card', 142, 62, true)}
           <div class="m1-scenic-title">Portal Mozarlândia Goiás</div>
           <div class="m1-scenic-script">Sempre com você!</div>
         </div>
@@ -1407,7 +1415,7 @@ for (const a of articles) {
     '@type': 'NewsArticle',
     headline: a.title,
     description: a.description,
-    image: [a.image],
+    image: [a.image && a.image.startsWith('/') ? `${SITE.url}${a.image}` : a.image],
     datePublished: a.publishedIso,
     dateModified: a.publishedIso,
     author: { '@type': 'Organization', name: a.source },
