@@ -1693,9 +1693,37 @@ fs.writeFileSync(
 fs.writeFileSync(path.join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`);
 fs.writeFileSync(path.join(outDir, `${SITE.indexNowKey}.txt`), `${SITE.indexNowKey}\n`);
 fs.writeFileSync(path.join(outDir, 'ads.txt'), `google.com, ${SITE.adsenseId.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n`);
+const rssItemsXml = articles
+  .slice(0, 30)
+  .map((a) => {
+    const itemUrl = `${SITE.url}/${a.slug}`;
+    const pubRfc = new Date(a.publishedIso || Date.now()).toUTCString();
+    return `    <item>
+      <title>${esc(a.title)}</title>
+      <link>${esc(itemUrl)}</link>
+      <guid isPermaLink="true">${esc(itemUrl)}</guid>
+      <pubDate>${esc(pubRfc)}</pubDate>
+      <category>${esc(a.category)}</category>
+      <description>${esc(`${a.description} (Fonte: ${a.source})`)}</description>
+      <enclosure url="${esc(a.image)}" type="image/jpeg" length="0"/>
+    </item>`;
+  })
+  .join('\n');
+
 fs.writeFileSync(
   path.join(outDir, 'rss.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>M1 — ${esc(SITE.name)}</title><link>${esc(SITE.url)}/</link><description>${esc(SITE.slogan)}</description><language>pt-br</language></channel></rss>\n`
+  `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>M1 — ${esc(SITE.name)}</title>
+    <link>${esc(SITE.url)}/</link>
+    <atom:link href="${esc(SITE.url)}/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>${esc(SITE.slogan)}</description>
+    <language>pt-br</language>
+    <lastBuildDate>${esc(new Date().toUTCString())}</lastBuildDate>
+${rssItemsXml}
+  </channel>
+</rss>\n`
 );
 
 console.log(`M1 Portal Mozarlandia Goias generated (${urls.length} URLs)!`);
