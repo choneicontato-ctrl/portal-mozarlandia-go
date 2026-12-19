@@ -2,7 +2,7 @@ name: Auto-Publish & Deploy Portal Mozarlandia Goias
 
 on:
   schedule:
-    - cron: '25 */4 * * *' # A cada 4 horas (tempo real na nuvem, fora do minuto :00)
+    - cron: '37 * * * *' # A cada 1 hora na nuvem (além da Edge Function /api/live a cada 2 min)
   workflow_dispatch:
   push:
     branches: [main]
@@ -18,22 +18,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Generate new Mozarlandia guide with Gemini
+      - name: Sync real-time official APIs and RSS feeds
         if: github.event_name != 'push'
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node auto-update.mjs
-      - name: Commit new article if generated
+      - name: Commit updated articles if changed
         if: github.event_name != 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add articles.json
-          git diff --cached --quiet || git commit -m "Auto-publish Mozarlandia guide via Gemini"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(m1): hourly cloud sync of real-time verified news"
+            git pull --rebase --autostash origin main
+            git push origin main
+          fi
       - name: Generate static site
         run: node generator.mjs
-      - name: Deploy to Cloudflare Pages
+      - name: Deploy dist and Edge Functions to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

@@ -4,7 +4,7 @@ import path from 'node:path';
 const SITE = {
   name: 'Portal Mozarlândia Goiás',
   short: 'M1',
-  slogan: 'Informação de qualidade, sempre com você!',
+  slogan: 'Informação em tempo real • A força do Agro e de Goiás!',
   url: 'https://portal-mozarlandia-go.pages.dev',
   email: 'chonei.contato@gmail.com',
   ga4Id: 'G-WZX972667G',
@@ -24,18 +24,18 @@ const makeShopeeUrl = (medium, campaign) =>
 const makePescaUrl = (medium, campaign) =>
   `${PESCADOR_BASE}?utm_source=portal_mozarlandia&utm_medium=${encodeURIComponent(medium)}&utm_campaign=${encodeURIComponent(campaign)}`;
 
+// Real official Goiás/Mozarlândia photos for category fallback headers only (every article uses its own real photo)
 const EDITORIAS = [
-  { slug: 'mozarlandia', name: 'Mozarlândia', img: '/assets/mozarlandia-capa.jpg' },
-  { slug: 'goias', name: 'Goiás', img: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=900&q=82' },
-  { slug: 'politica', name: 'Política', img: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=900&q=82' },
-  { slug: 'economia', name: 'Economia', img: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900&q=82' },
-  { slug: 'agro', name: 'Agro', img: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=900&q=82' },
-  { slug: 'esportes', name: 'Esportes', img: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=900&q=82' },
-  { slug: 'seguranca', name: 'Segurança', img: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=900&q=82' },
-  { slug: 'tecnologia', name: 'Tecnologia', img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=82' },
-  { slug: 'saude', name: 'Saúde', img: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=900&q=82' },
-  { slug: 'brasil', name: 'Brasil', img: 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900&q=82' },
-  { slug: 'entretenimento', name: 'Entretenimento', img: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=900&q=82' },
+  { slug: 'mozarlandia', name: 'Mozarlândia', img: 'https://goias.gov.br/wp-content/uploads/2026/07/Restaurante-do-Bem-em-Mozarlandia_Secom.jpeg' },
+  { slug: 'goias', name: 'Goiás', img: 'https://goias.gov.br/wp-content/uploads/2026/12/ECONOMIA_SORTEIO_ESPECIAL_DA_NOTA_FISCAL_GOIANA.jpeg' },
+  { slug: 'agro', name: 'Agro', img: 'https://goias.gov.br/wp-content/uploads/2026/12/SECOM_AGRO_E_SOCIAL_E_AGRO_E_SOCIAL.1_JOVEM_POR_HEGON_CORREA_E_JR_GUIMARAES-1024x683-1.jpeg' },
+  { slug: 'seguranca', name: 'Segurança', img: 'https://goias.gov.br/seguranca/wp-content/uploads/sites/56/2025/11/CBMGO-inaugura-novo-Destacamento-Bombeiro-Militar-em-Mozarlandia-e-amplia-presenca-no-Estado-900x675-1.jpeg' },
+  { slug: 'politica', name: 'Política', img: 'https://goias.gov.br/wp-content/uploads/2026/06/Daniel-Vilela-anuncia-ampliacao-do-Casas-a-Custo-Zero_Lucas-Diener.jpeg' },
+  { slug: 'economia', name: 'Economia', img: 'https://goias.gov.br/wp-content/uploads/2024/02/SIC-EXPORTACOES-SOJA.jpg' },
+  { slug: 'esportes', name: 'Esportes', img: 'https://goias.gov.br/wp-content/uploads/2026/01/SECOM_GOVERNO_ENTREGA_MATERIAL_ESPORTIVO_A_MUNICIPIOS_GOIANOS_POR_JR_GUIMARAES.jpeg' },
+  { slug: 'tecnologia', name: 'Tecnologia', img: 'https://goias.gov.br/wp-content/uploads/2026/05/Programa-Sukatech-leva-Caravanas-do-Descarte-a-seis-municipios-goianos_Secti.jpeg' },
+  { slug: 'saude', name: 'Saúde', img: 'https://goias.gov.br/wp-content/uploads/2026/07/Restaurante-do-Bem-em-Mozarlandia_Secom.jpeg' },
+  { slug: 'brasil', name: 'Brasil', img: 'https://goias.gov.br/wp-content/uploads/2024/02/SIC-EXPORTACOES-SOJA.jpg' },
 ];
 
 const CITIES = [
@@ -71,12 +71,6 @@ const SERVICE_CATS = [
 const outDir = path.join(process.cwd(), 'dist');
 fs.mkdirSync(path.join(outDir, 'cidades'), { recursive: true });
 fs.mkdirSync(path.join(outDir, 'editorias'), { recursive: true });
-fs.mkdirSync(path.join(outDir, 'assets'), { recursive: true });
-if (fs.existsSync(path.join(process.cwd(), 'assets'))) {
-  for (const f of fs.readdirSync(path.join(process.cwd(), 'assets'))) {
-    fs.copyFileSync(path.join(process.cwd(), 'assets', f), path.join(outDir, 'assets', f));
-  }
-}
 
 const esc = (s = '') =>
   String(s)
@@ -100,8 +94,8 @@ function stripResidualHtml(s = '') {
 function formatRelativePt(isoOrDate) {
   const now = Date.now();
   const ts = new Date(isoOrDate || Date.now()).getTime();
-  if (Number.isNaN(ts)) return 'Há 1 hora';
-  const diffMin = Math.max(8, Math.round((now - ts) / 60000));
+  if (Number.isNaN(ts)) return 'Agora';
+  const diffMin = Math.max(3, Math.round((now - ts) / 60000));
   if (diffMin < 60) return `Há ${diffMin} min`;
   const diffH = Math.round(diffMin / 60);
   if (diffH === 1) return 'Há 1 hora';
@@ -112,38 +106,33 @@ function formatRelativePt(isoOrDate) {
   return new Date(ts).toLocaleDateString('pt-BR');
 }
 
-// Inline SVG for the signature slanted Green + Golden-Yellow M1 emblem with curved leaf swoosh
 function renderM1EmblemSvg(uid = 'hdr', width = 104, height = 46, onLight = false) {
-  const mStroke = onLight ? '#065F24' : '#FFFFFF';
-  const oneStroke = onLight ? '#C97A00' : '#FFF7CC';
-  const shadowOpacity = onLight ? '0.26' : '0.36';
+  const mStroke = onLight ? '#14532D' : '#FFFFFF';
+  const oneStroke = onLight ? '#A16207' : '#FEF08A';
   return `<svg class="m1-emblem-svg" width="${width}" height="${height}" viewBox="0 0 156 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <linearGradient id="mGreen_${uid}" x1="0" y1="4" x2="0" y2="62" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#22C55E"/>
-        <stop offset="52%" stop-color="#0F9D42"/>
-        <stop offset="100%" stop-color="#076B29"/>
+        <stop offset="0%" stop-color="#4ADE80"/>
+        <stop offset="50%" stop-color="#16A34A"/>
+        <stop offset="100%" stop-color="#14532D"/>
       </linearGradient>
       <linearGradient id="mGold_${uid}" x1="0" y1="4" x2="0" y2="62" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#FFE84D"/>
-        <stop offset="45%" stop-color="#FFC800"/>
-        <stop offset="100%" stop-color="#DF8900"/>
+        <stop offset="0%" stop-color="#FEF08A"/>
+        <stop offset="45%" stop-color="#FACC15"/>
+        <stop offset="100%" stop-color="#CA8A04"/>
       </linearGradient>
       <linearGradient id="mSwoosh_${uid}" x1="48" y1="58" x2="122" y2="24" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#0B7A31"/>
-        <stop offset="55%" stop-color="#24C85E"/>
-        <stop offset="100%" stop-color="#FFD400"/>
+        <stop offset="0%" stop-color="#15803D"/>
+        <stop offset="50%" stop-color="#4ADE80"/>
+        <stop offset="100%" stop-color="#FACC15"/>
       </linearGradient>
       <filter id="mShadow_${uid}" x="-10%" y="-10%" width="125%" height="130%">
-        <feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#000000" flood-opacity="${shadowOpacity}"/>
+        <feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.34"/>
       </filter>
     </defs>
     <g filter="url(#mShadow_${uid})">
-      <!-- Bold slanted M in Goiás green -->
       <path d="M9 60L24 8H45L53 36L72 8H93L78 60H60L70 25L51 53H40L33 25L23 60H9Z" fill="url(#mGreen_${uid})" stroke="${mStroke}" stroke-width="1.3" stroke-linejoin="round"/>
-      <!-- Bold slanted 1 in golden yellow -->
       <path d="M112 8H132L117 60H97L108 22L97 26L100 14L112 8Z" fill="url(#mGold_${uid})" stroke="${oneStroke}" stroke-width="1.2" stroke-linejoin="round"/>
-      <!-- Curved green-to-gold leaf swoosh bridging M and 1 -->
       <path d="M46 61C63 45 84 35 110 31C91 41 74 52 60 63C55 63 50 62 46 61Z" fill="url(#mSwoosh_${uid})"/>
     </g>
   </svg>`;
@@ -154,42 +143,54 @@ const CLOCK_SVG = `<svg class="meta-clock" width="12" height="12" viewBox="0 0 2
 const rawArticles = fs.existsSync('articles.json')
   ? JSON.parse(fs.readFileSync('articles.json', 'utf8').replace(/^\uFEFF/, ''))
   : [];
+
 const articles = rawArticles
-  .map((a, idx) => {
-    const ed = a.category || (idx === 0 ? 'Agro' : 'Mozarlândia');
-    const edObj = EDITORIAS.find((e) => e.name.toLowerCase() === ed.toLowerCase()) || EDITORIAS[0];
+  .map((a) => {
+    const edObj = EDITORIAS.find((e) => e.name.toLowerCase() === String(a.category || '').toLowerCase()) || EDITORIAS[1];
     const cleanTitle = stripResidualHtml(a.title || a.topic || '');
     const cleanDesc = stripResidualHtml(a.description || '');
-    const badImage = !a.image || /\.svg(\?|$)/i.test(a.image) || /logo[-_]|1x1|ebc\.(?:png|gif)/i.test(a.image);
     return {
       ...a,
       title: cleanTitle,
       description: cleanDesc,
       category: edObj.name,
       categorySlug: edObj.slug,
-      image: badImage ? edObj.img : a.image,
-      source: stripResidualHtml(a.source || 'Redação M1 Mozarlândia'),
+      image: a.image || edObj.img,
+      source: stripResidualHtml(a.source || 'Redação M1'),
+      sourceUrl: a.sourceUrl || SITE.url,
       publishedAt: a.publishedAt || SITE.updatedAt,
       publishedIso: a.publishedIso || `${a.publishedAt || SITE.updatedAt}T12:00:00.000Z`,
       relTime: formatRelativePt(a.publishedIso || a.publishedAt),
     };
   })
-  .filter((a) => a.title && a.slug);
+  .filter((a) => a.title && a.slug && /^https?:\/\//i.test(a.image));
 
-// Smart homepage curation:
-// 1. Lead story: prioritize Mozarlândia or Goiás regional news with crisp image
-// 2. 3 Secondary stories: prioritize distinct editorias (Política, Agro, Esportes, Economia) with unique images
-// 3. 5 Últimas Notícias: 5 distinct stories with varied badges (Saúde, Goiás, Agro, Tecnologia, Segurança) & unique images
+// Real-time homepage curation: prioritize TODAY'S freshest Goiás / Agro / Segurança stories so nobody sees old news on top!
 const usedSlugs = new Set();
 const usedImages = new Set();
 
-function pickStory(preferredCats = [], allowSharedImage = false) {
+function pickFreshStory(preferredCats = [], maxHours = 36) {
+  const now = Date.now();
+  for (const cat of preferredCats) {
+    const found = articles.find((a) => {
+      const ageH = (now - new Date(a.publishedIso).getTime()) / 3600000;
+      return (
+        !usedSlugs.has(a.slug) &&
+        !usedImages.has(a.image) &&
+        a.category.toLowerCase() === cat.toLowerCase() &&
+        ageH <= maxHours
+      );
+    });
+    if (found) {
+      usedSlugs.add(found.slug);
+      usedImages.add(found.image);
+      return found;
+    }
+  }
+  // Fallback without age restriction for specific regional slot
   for (const cat of preferredCats) {
     const found = articles.find(
-      (a) =>
-        !usedSlugs.has(a.slug) &&
-        a.category.toLowerCase() === cat.toLowerCase() &&
-        (allowSharedImage || !usedImages.has(a.image))
+      (a) => !usedSlugs.has(a.slug) && !usedImages.has(a.image) && a.category.toLowerCase() === cat.toLowerCase()
     );
     if (found) {
       usedSlugs.add(found.slug);
@@ -197,9 +198,7 @@ function pickStory(preferredCats = [], allowSharedImage = false) {
       return found;
     }
   }
-  const any = articles.find(
-    (a) => !usedSlugs.has(a.slug) && (allowSharedImage || !usedImages.has(a.image))
-  ) || articles.find((a) => !usedSlugs.has(a.slug)) || articles[0];
+  const any = articles.find((a) => !usedSlugs.has(a.slug) && !usedImages.has(a.image)) || articles[0];
   if (any) {
     usedSlugs.add(any.slug);
     usedImages.add(any.image);
@@ -207,59 +206,121 @@ function pickStory(preferredCats = [], allowSharedImage = false) {
   return any;
 }
 
-const lead = pickStory(['Mozarlândia', 'Goiás']);
+// Lead Story: freshest breaking regional story (Mozarlândia < 48h, or freshest Agro / Goiás / Segurança from TODAY)
+const lead =
+  pickFreshStory(['Mozarlândia'], 48) &&
+  (Date.now() - new Date(articles.find((x) => x.category === 'Mozarlândia')?.publishedIso || 0).getTime()) / 3600000 <= 48
+    ? usedSlugs.size && articles.find((x) => usedSlugs.has(x.slug))
+    : (() => {
+        usedSlugs.clear();
+        usedImages.clear();
+        return pickFreshStory(['Agro', 'Goiás', 'Segurança'], 24);
+      })();
+
 const secondary = [
-  pickStory(['Política', 'Economia']),
-  pickStory(['Agro']),
-  pickStory(['Esportes', 'Goiás']),
+  pickFreshStory(['Segurança', 'Goiás'], 24),
+  pickFreshStory(['Agro', 'Economia'], 24),
+  pickFreshStory(['Esportes', 'Política'], 24),
 ].filter(Boolean);
 
 const latestFive = [
-  pickStory(['Saúde']),
-  pickStory(['Goiás', 'Mozarlândia']),
-  pickStory(['Agro', 'Economia']),
-  pickStory(['Tecnologia']),
-  pickStory(['Segurança', 'Goiás', 'Política']),
+  pickFreshStory(['Goiás', 'Segurança'], 24),
+  pickFreshStory(['Saúde', 'Goiás'], 30),
+  pickFreshStory(['Agro', 'Economia'], 30),
+  pickFreshStory(['Tecnologia', 'Brasil'], 30),
+  pickFreshStory(['Mozarlândia', 'Segurança'], 24 * 60),
 ].filter(Boolean);
 
-// Most read list: mix of regional Mozarlândia/Goiás + national highlights
-const mostRead = [
-  ...articles.filter((a) => a.category === 'Mozarlândia').slice(0, 2),
-  ...articles.filter((a) => a.category === 'Goiás').slice(0, 1),
-  ...articles.filter((a) => a.category === 'Agro').slice(0, 1),
-  ...articles.filter((a) => a.category === 'Economia' || a.category === 'Saúde').slice(0, 2),
-];
-const seenRank = new Set();
-const topFiveRead = [];
-for (const item of [...mostRead, ...articles]) {
-  if (item && !seenRank.has(item.slug)) {
-    seenRank.add(item.slug);
-    topFiveRead.push(item);
-  }
-  if (topFiveRead.length === 5) break;
+const topFiveRead = articles.slice(0, 5);
+const remainingNews = articles.filter((a) => !usedSlugs.has(a.slug)).slice(0, 8);
+
+// HIGH-IMPACT COMMERCIAL CONVERSION SHOWCASE ("É AQUI QUE VENDEMOS")
+function renderCommercialShowcase(placement = 'home') {
+  const shopeeHref = makeShopeeUrl(`m1_${placement}`, 'vitrine_agro_destaque');
+  const pescaHref = makePescaUrl(`m1_${placement}`, 'pescador_raiz_destaque');
+  return `
+  <section class="sales-arena" aria-label="Vitrine Oficial Agro e Pesca">
+    <div class="sales-arena-header">
+      <div class="sales-arena-badge">🇧🇷 OFERTAS DO CAMPO &amp; PESCA NO ARAGUAIA</div>
+      <div class="sales-arena-sub">Seleção Oficial M1 • Entrega Rápida em Mozarlândia, Vale do Araguaia e Todo Goiás</div>
+    </div>
+
+    <div class="sales-cards-grid">
+      <!-- CARD 1: VITRINE SHOPEE AGRO & PESCA -->
+      <div class="sale-feature-card sale-shopee">
+        <div class="sale-ribbon">MAIS VENDIDOS EM GOIÁS • +150 ITENS</div>
+        <div class="sale-card-top">
+          <div class="sale-icon-medal">🚜</div>
+          <div>
+            <span class="sale-kicker">LOJA PARCEIRA VERIFICADA NA SHOPEE</span>
+            <h3>Vitrine Tradição Agronegócio &amp; Pesca (+150 Produtos)</h3>
+          </div>
+        </div>
+        <p class="sale-pitch">Equipamentos testados para fazenda, sítio, chácara e pescaria com <strong>preço direto na Shopee, garantia oficial e entrega em Mozarlândia e região</strong>.</p>
+        <div class="sale-pills">
+          <span>☀️ Placas &amp; Bombas Solares</span>
+          <span>🐄 Pecuária &amp; Cerca Elétrica</span>
+          <span>🔧 Roçadeiras &amp; Motores</span>
+          <span>🎣 Tralha &amp; Camping</span>
+        </div>
+        <div class="sale-cta-row">
+          <a class="sale-cta-btn sale-cta-gold" data-track-shopee="1" data-label="m1_${esc(placement)}_shopee" href="${shopeeHref}" rel="nofollow sponsored noopener" target="_blank">
+            🛒 VER OFERTAS NA VITRINE SHOPEE &rarr;
+          </a>
+          <small class="sale-trust">🔒 Compra 100% protegida pela Shopee</small>
+        </div>
+      </div>
+
+      <!-- CARD 2: PESCADOR RAIZ ARAGUAIA -->
+      <div class="sale-feature-card sale-pesca">
+        <div class="sale-ribbon sale-ribbon-amber">ESPECIAL RIO ARAGUAIA &amp; LAGOS</div>
+        <div class="sale-card-top">
+          <div class="sale-icon-medal">🎣</div>
+          <div>
+            <span class="sale-kicker">GUIA PRÁTICO DE ALTA CAPTURA</span>
+            <h3>Pescador Raiz — Massas, Iscas Caseiras &amp; Segredos</h3>
+          </div>
+        </div>
+        <p class="sale-pitch">Pare de voltar sem peixe! Aprenda as <strong>massas e iscas fatais para Piau, Pacu, Tambaqui, Caranha e grandes bagres</strong> nas águas de Mozarlândia, Aruanã, Nova Crixás e Luiz Alves.</p>
+        <div class="sale-pills">
+          <span>🎯 Receitas Testadas no Rio</span>
+          <span>💰 Economize até 70% em Iscas</span>
+          <span>📱 Acesso Imediato no Celular</span>
+        </div>
+        <div class="sale-cta-row">
+          <a class="sale-cta-btn sale-cta-amber" data-track-pesca="1" data-label="m1_${esc(placement)}_pesca" href="${pescaHref}" rel="nofollow sponsored noopener" target="_blank">
+            🐟 ACESSAR RECEITAS DO PESCADOR RAIZ &rarr;
+          </a>
+          <small class="sale-trust">⚡ Liberação imediata após o acesso</small>
+        </div>
+      </div>
+    </div>
+  </section>`;
 }
 
 const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="10" fill="#C81005"/>
-  <path d="M7 47L15 17H27L31 33L41 17H53L45 47H35L40 27L30 43H24L20 27L15 47H7Z" fill="#16A34A"/>
-  <path d="M51 17H60L52 47H43L49 25L44 27L45 20L51 17Z" fill="#FFD000"/>
+  <rect width="64" height="64" rx="10" fill="#234718"/>
+  <rect x="0" y="57" width="64" height="7" fill="#FACC15"/>
+  <path d="M7 46L15 16H27L31 32L41 16H53L45 46H35L40 26L30 42H24L20 26L15 46H7Z" fill="#4ADE80"/>
+  <path d="M51 16H60L52 46H43L49 24L44 26L45 19L51 16Z" fill="#FACC15"/>
 </svg>\n`;
 fs.writeFileSync(path.join(outDir, 'favicon.svg'), faviconSvg);
 
 const css = `:root{
-  --red-top:#E11B0C;
-  --red-main:#C81005;
-  --red-deep:#980904;
-  --red-badge:#D11507;
-  --green-m1:#129A41;
-  --gold-m1:#FFD000;
+  --olive-top:#336324;
+  --olive-main:#244A19;
+  --olive-deep:#183310;
+  --olive-accent:#2E5E1F;
+  --gold-bright:#FACC15;
+  --gold-main:#EAB308;
+  --gold-deep:#A16207;
   --bg:#FFFFFF;
-  --card-soft:#FAFAFB;
-  --text:#171717;
-  --text-soft:#374151;
-  --muted:#6B7280;
-  --border:#E5E7EB;
-  --border-fine:#ECEEF2;
+  --card-soft:#F8FAF7;
+  --text:#141A12;
+  --text-soft:#374135;
+  --muted:#5F6B5C;
+  --border:#E2E8DF;
+  --border-fine:#EBF0E9;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -272,32 +333,25 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 a{color:inherit}
-
 .container{max-width:1220px;margin:0 auto;padding:0 18px}
 
-/* 1. TOP UTILITY BAR */
+/* 1. TOP UTILITY BAR (AGRO & BRASIL COLORS + RADIO FM 2000) */
 .utility-bar{
   background:#FFFFFF;
   border-bottom:1px solid var(--border);
-  font-size:.77rem;
-  height:32px;
+  font-size:.76rem;
+  min-height:33px;
   display:flex;
   align-items:center;
 }
-.utility-inner{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  width:100%;
-}
-.utility-links{display:flex;align-items:center;gap:0;flex-wrap:wrap}
+.utility-inner{display:flex;justify-content:space-between;align-items:center;width:100%;gap:10px;flex-wrap:wrap;padding:4px 0}
+.utility-links{display:flex;align-items:center;flex-wrap:wrap}
 .utility-links a{
   text-decoration:none;
   font-weight:800;
   padding:0 10px;
   position:relative;
   letter-spacing:-.2px;
-  transition:opacity .15s;
 }
 .utility-links a:first-child{padding-left:0}
 .utility-links a:not(:last-child)::after{
@@ -308,37 +362,39 @@ a{color:inherit}
   transform:translateY(-50%);
   width:1px;
   height:12px;
-  background:#D1D5DB;
+  background:#CBD5C8;
 }
 .utility-links a:hover{opacity:.78}
-.u-blue{color:#0669DE}
-.u-red{color:#C4170C}
-.u-green{color:#06AA48}
-.u-orange{color:#FF6700}
-.u-crimson{color:#E31B23}
+.u-olive{color:#1E4615}
+.u-green{color:#15803D}
+.u-gold{color:#B45309}
+.u-blue{color:#0369A1}
+.u-radio{color:#166534;background:#FEF9C3;border:1px solid #FDE047;border-radius:999px;padding:1px 9px !important;margin-left:6px}
+.u-radio::after{display:none !important}
 
+.utility-right{display:flex;align-items:center;gap:12px}
 .utility-login{
   display:inline-flex;
   align-items:center;
-  gap:6px;
+  gap:5px;
   text-decoration:none;
   font-weight:700;
-  font-size:.78rem;
-  color:#1F2937;
+  font-size:.77rem;
+  color:var(--olive-main);
 }
-.utility-login:hover{color:var(--red-main)}
+.utility-login:hover{color:var(--gold-deep)}
 
-/* 2. MAIN RED BROADCAST HEADER WITH SUBTLE DIAGONAL SHEEN TEXTURE */
+/* 2. MAIN OLIVE-GREEN & BRAZIL-GOLD BROADCAST HEADER */
 .main-header{
   position:relative;
   background:
-    linear-gradient(115deg, rgba(255,255,255,0) 48%, rgba(255,90,70,.16) 66%, rgba(255,255,255,0) 82%),
-    linear-gradient(180deg, var(--red-top) 0%, var(--red-main) 62%, #B50B04 100%);
+    linear-gradient(115deg, rgba(250,204,21,0) 46%, rgba(250,204,21,.16) 65%, rgba(255,255,255,0) 82%),
+    linear-gradient(180deg, var(--olive-top) 0%, var(--olive-main) 64%, #1C3B13 100%);
   color:#FFFFFF;
-  min-height:78px;
+  min-height:80px;
   display:flex;
   align-items:center;
-  border-top:1px solid rgba(255,255,255,.12);
+  border-bottom:3px solid var(--gold-bright);
 }
 .header-grid{
   display:flex;
@@ -361,16 +417,15 @@ a{color:inherit}
   align-items:center;
   gap:8px;
   letter-spacing:.4px;
-  border-right:1px solid rgba(255,255,255,.22);
+  border-right:1px solid rgba(255,255,255,.24);
   height:40px;
 }
-.menu-btn:hover{opacity:.9}
 .m1-logo-link{
   display:inline-flex;
   align-items:center;
   text-decoration:none;
   padding-right:14px;
-  border-right:1.5px solid rgba(255,255,255,.55);
+  border-right:1.5px solid rgba(250,204,21,.65);
 }
 .brand-text{display:flex;flex-direction:column;justify-content:center}
 .brand-title{
@@ -380,12 +435,12 @@ a{color:inherit}
   color:#FFFFFF;
   line-height:1.1;
   letter-spacing:-.4px;
-  text-shadow:0 1px 2px rgba(0,0,0,.16);
+  text-shadow:0 1px 2px rgba(0,0,0,.22);
 }
 .brand-slogan{
-  font-size:.84rem;
-  font-weight:400;
-  color:rgba(255,255,255,.95);
+  font-size:.83rem;
+  font-weight:500;
+  color:#FEF08A;
   margin-top:3px;
 }
 
@@ -398,13 +453,13 @@ a{color:inherit}
   padding:0 14px;
   height:38px;
   width:270px;
-  box-shadow:inset 0 1px 2px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.12);
-  border:1px solid rgba(0,0,0,.06);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.15);
+  border:2px solid rgba(250,204,21,.75);
 }
 .search-icon-btn{
   background:transparent;
   border:0;
-  color:var(--red-main);
+  color:var(--olive-main);
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -421,7 +476,6 @@ a{color:inherit}
   background:transparent;
   font-family:inherit;
 }
-.search-form input::placeholder{color:#6B7280}
 
 .weather-hdr{
   display:flex;
@@ -433,24 +487,23 @@ a{color:inherit}
   border-left:1px solid rgba(255,255,255,.26);
   min-width:136px;
 }
-.weather-temp{font-size:1.34rem;font-weight:800;letter-spacing:-.4px}
-.weather-city{font-size:.69rem;font-weight:500;opacity:.95;white-space:nowrap}
+.weather-temp{font-size:1.34rem;font-weight:800;color:#FEF08A;letter-spacing:-.4px}
+.weather-city{font-size:.69rem;font-weight:600;opacity:.95;white-space:nowrap}
 
-/* 3. DARK RED STICKY SUB-NAVIGATION */
+/* 3. DEEP OLIVE STICKY SUB-NAVIGATION */
 .nav-bar{
-  background:var(--red-deep);
+  background:var(--olive-deep);
   position:sticky;
   top:0;
   z-index:50;
-  box-shadow:0 2px 5px rgba(0,0,0,.12);
-  border-top:1px solid rgba(0,0,0,.14);
+  box-shadow:0 2px 5px rgba(0,0,0,.16);
 }
 .nav-scroll{
   display:flex;
   align-items:center;
   overflow-x:auto;
   scrollbar-width:none;
-  height:38px;
+  height:39px;
 }
 .nav-scroll::-webkit-scrollbar{display:none}
 .nav-scroll a{
@@ -458,7 +511,7 @@ a{color:inherit}
   text-decoration:none;
   font-weight:700;
   font-size:.76rem;
-  padding:0 15px;
+  padding:0 14px;
   height:100%;
   display:inline-flex;
   align-items:center;
@@ -466,9 +519,9 @@ a{color:inherit}
   position:relative;
   text-transform:uppercase;
   letter-spacing:.35px;
-  transition:background .15s;
+  transition:background .15s, color .15s;
 }
-.nav-scroll a:first-child{padding-left:6px;padding-right:16px}
+.nav-scroll a:first-child{padding-left:6px;padding-right:16px;color:var(--gold-bright)}
 .nav-scroll a:not(:last-child)::after{
   content:"";
   position:absolute;
@@ -477,30 +530,76 @@ a{color:inherit}
   transform:translateY(-50%);
   width:1px;
   height:14px;
-  background:rgba(255,255,255,.24);
+  background:rgba(255,255,255,.2);
 }
-.nav-scroll a:hover{background:rgba(0,0,0,.18)}
+.nav-scroll a:hover{background:rgba(250,204,21,.15);color:var(--gold-bright)}
+.nav-vitrine-pill{
+  background:linear-gradient(90deg,#FACC15,#EAB308) !important;
+  color:#14280E !important;
+  font-weight:900 !important;
+  margin-left:auto;
+  border-radius:3px;
+  height:27px !important;
+  padding:0 11px !important;
+}
+.nav-vitrine-pill::after{display:none !important}
 
-/* 4. ABOVE-THE-FOLD 2-ZONE EDITORIAL MATRIX (EXACT 1:1 MOCKUP GEOMETRY) */
+/* REAL-TIME LIVE TICKER BAR (/api/live every 2 min) */
+.live-ticker-bar{
+  background:#F4F8F2;
+  border-bottom:1px solid var(--border);
+  padding:6px 0;
+  font-size:.79rem;
+}
+.live-ticker-inner{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  overflow:hidden;
+}
+.live-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--olive-main);
+  color:var(--gold-bright);
+  font-weight:800;
+  font-size:.69rem;
+  padding:3px 9px;
+  border-radius:3px;
+  text-transform:uppercase;
+  letter-spacing:.4px;
+  white-space:nowrap;
+}
+.live-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#4ADE80;
+  box-shadow:0 0 0 3px rgba(74,222,128,.3);
+}
+.live-ticker-link{
+  font-weight:700;
+  color:var(--text);
+  text-decoration:none;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  flex:1;
+}
+.live-ticker-link:hover{color:var(--olive-main);text-decoration:underline}
+.live-sync-label{font-size:.71rem;color:var(--muted);white-space:nowrap;font-weight:600}
+
+/* 4. ABOVE-THE-FOLD 2-ZONE EDITORIAL MATRIX */
 .fold-matrix{
   display:grid;
   grid-template-columns:minmax(0,1fr) 268px;
   gap:18px;
-  margin-top:16px;
+  margin-top:14px;
   align-items:stretch;
 }
-.fold-main{
-  display:flex;
-  flex-direction:column;
-  gap:16px;
-  min-width:0;
-}
-.fold-side{
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:16px;
-}
+.fold-main{display:flex;flex-direction:column;gap:16px;min-width:0}
+.fold-side{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
 
 .hero-pair{
   display:grid;
@@ -510,16 +609,15 @@ a{color:inherit}
   border-bottom:1px solid var(--border);
 }
 
-/* Lead Story */
 .lead-story{
   position:relative;
-  border-radius:3px;
+  border-radius:4px;
   overflow:hidden;
-  background:#0F172A;
+  background:#111C10;
   display:block;
   text-decoration:none;
   height:376px;
-  box-shadow:0 1px 4px rgba(0,0,0,.08);
+  box-shadow:0 2px 6px rgba(0,0,0,.1);
 }
 .lead-story img{
   width:100%;
@@ -536,14 +634,15 @@ a{color:inherit}
   flex-direction:column;
   justify-content:flex-end;
   padding:22px 22px 18px;
-  background:linear-gradient(180deg, rgba(0,0,0,0.02) 24%, rgba(0,0,0,0.58) 56%, rgba(0,0,0,0.91) 100%);
+  background:linear-gradient(180deg, rgba(0,0,0,0.03) 20%, rgba(15,28,12,0.64) 55%, rgba(10,20,8,0.94) 100%);
 }
 .ed-tag{
   display:inline-block;
   align-self:flex-start;
-  background:var(--red-badge);
-  color:#FFFFFF;
-  font-size:.69rem;
+  background:var(--olive-main);
+  color:#FEF08A;
+  border-left:3px solid var(--gold-bright);
+  font-size:.68rem;
   font-weight:800;
   padding:3px 9px;
   border-radius:2px;
@@ -551,19 +650,25 @@ a{color:inherit}
   letter-spacing:.45px;
   line-height:1.2;
 }
+.lead-overlay .ed-tag{
+  background:var(--gold-bright);
+  color:#14280E;
+  border-left:0;
+  font-weight:900;
+}
 .lead-overlay h2{
   margin:8px 0 7px;
   color:#FFFFFF;
-  font-size:clamp(1.32rem,2.05vw,1.66rem);
-  line-height:1.15;
+  font-size:clamp(1.3rem,2vw,1.62rem);
+  line-height:1.16;
   font-weight:800;
-  letter-spacing:-.35px;
-  text-shadow:0 1px 3px rgba(0,0,0,.35);
+  letter-spacing:-.3px;
+  text-shadow:0 1px 3px rgba(0,0,0,.4);
 }
 .lead-overlay p{
   margin:0 0 10px;
-  color:rgba(255,255,255,.91);
-  font-size:.86rem;
+  color:rgba(255,255,255,.92);
+  font-size:.85rem;
   line-height:1.38;
   display:-webkit-box;
   -webkit-line-clamp:2;
@@ -575,26 +680,21 @@ a{color:inherit}
   align-items:center;
   gap:5px;
   font-size:.74rem;
-  color:rgba(255,255,255,.84);
-  font-weight:500;
+  color:#FEF08A;
+  font-weight:600;
 }
 .lead-story::after{
   content:"";
   position:absolute;
   left:0;
   bottom:0;
-  width:155px;
-  height:3px;
-  background:var(--red-badge);
+  width:165px;
+  height:4px;
+  background:var(--gold-bright);
 }
 
 /* 3 Secondary Stories */
-.sec-list{
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  height:376px;
-}
+.sec-list{display:flex;flex-direction:column;justify-content:space-between;height:376px}
 .sec-item{
   display:grid;
   grid-template-columns:148px 1fr;
@@ -611,20 +711,23 @@ a{color:inherit}
   object-fit:cover;
   border-radius:3px;
   display:block;
-  border:1px solid rgba(0,0,0,.06);
+  border:1px solid rgba(0,0,0,.07);
 }
 .sec-cat{
-  font-size:.72rem;
+  font-size:.71rem;
   font-weight:800;
-  color:var(--red-main);
+  color:var(--olive-main);
+  background:#EEF5EB;
+  border-left:3px solid var(--gold-main);
+  padding:1px 7px;
+  display:inline-block;
   text-transform:uppercase;
   letter-spacing:.35px;
-  display:block;
-  margin-bottom:3px;
+  margin-bottom:4px;
 }
 .sec-item h3{
-  margin:0 0 6px;
-  font-size:.98rem;
+  margin:0 0 5px;
+  font-size:.96rem;
   line-height:1.22;
   color:var(--text);
   font-weight:800;
@@ -634,64 +737,59 @@ a{color:inherit}
   -webkit-box-orient:vertical;
   overflow:hidden;
 }
-.sec-item:hover h3{color:var(--red-main)}
-.sec-meta{
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-  font-size:.73rem;
-  color:var(--muted);
-}
+.sec-item:hover h3{color:var(--olive-main)}
+.sec-meta{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;color:var(--muted);font-weight:600}
 .meta-clock{flex-shrink:0;opacity:.85}
 
 /* Right Sidebar Top: MAIS LIDAS */
 .sidebar-box{
   border:1px solid var(--border);
+  border-top:3px solid var(--olive-main);
   border-radius:4px;
-  padding:14px 16px;
+  padding:13px 15px;
   background:var(--card-soft);
-  box-shadow:0 1px 2px rgba(0,0,0,.02);
   height:376px;
   display:flex;
   flex-direction:column;
 }
 .sidebar-title{
   margin:0 0 8px;
-  font-size:.94rem;
+  font-size:.93rem;
   font-weight:800;
-  color:var(--red-main);
+  color:var(--olive-main);
   border-bottom:1px solid var(--border);
-  padding-bottom:9px;
+  padding-bottom:8px;
   text-transform:uppercase;
   display:flex;
   align-items:center;
   gap:8px;
-  letter-spacing:.25px;
 }
-.rank-list{
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  flex:1;
-}
+.rank-list{display:flex;flex-direction:column;justify-content:space-between;flex:1}
 .rank-item{
   display:flex;
   gap:10px;
-  padding:8px 0;
+  padding:7px 0;
   border-bottom:1px solid var(--border-fine);
   text-decoration:none;
   align-items:flex-start;
 }
 .rank-item:last-child{border-bottom:0;padding-bottom:2px}
 .rank-num{
-  font-weight:800;
-  font-size:1.12rem;
-  color:var(--red-main);
-  min-width:16px;
-  line-height:1.15;
+  font-weight:900;
+  font-size:1.1rem;
+  color:var(--olive-main);
+  background:#FEF9C3;
+  border:1px solid #FDE047;
+  border-radius:3px;
+  min-width:22px;
+  height:22px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  line-height:1;
 }
 .rank-text{
-  font-size:.8rem;
+  font-size:.79rem;
   font-weight:700;
   color:#1F2937;
   line-height:1.28;
@@ -700,49 +798,32 @@ a{color:inherit}
   -webkit-box-orient:vertical;
   overflow:hidden;
 }
-.rank-item:hover .rank-text{color:var(--red-main)}
+.rank-item:hover .rank-text{color:var(--olive-main)}
 
-/* Bottom-Left: ÚLTIMAS NOTÍCIAS (5 CARDS) */
-.section-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin:0 0 10px;
-}
-.section-head-spaced{
-  margin:30px 0 12px;
-  padding-bottom:7px;
-  border-bottom:1px solid var(--border);
-}
+/* ÚLTIMAS NOTÍCIAS */
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}
+.section-head-spaced{margin:30px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--border)}
 .section-head h2{
   margin:0;
   font-size:1.02rem;
   font-weight:800;
-  color:var(--red-main);
+  color:var(--olive-main);
   text-transform:uppercase;
-  border-left:4px solid var(--red-main);
+  border-left:5px solid var(--gold-main);
   padding-left:9px;
   letter-spacing:.2px;
-  line-height:1.15;
 }
 .see-all-link{
-  color:var(--red-main);
-  font-weight:700;
+  color:var(--olive-main);
+  font-weight:800;
   font-size:.78rem;
   text-decoration:none;
-  display:inline-flex;
-  align-items:center;
-  gap:4px;
 }
 .see-all-link:hover{text-decoration:underline}
 
-.news-grid-5{
-  display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:12px;
-}
+.news-grid-5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .news-card{
-  border:1px solid var(--border-fine);
+  border:1px solid var(--border);
   border-radius:4px;
   overflow:hidden;
   background:#FFFFFF;
@@ -752,46 +833,19 @@ a{color:inherit}
   box-shadow:0 1px 2px rgba(0,0,0,.03);
   transition:transform .16s ease, box-shadow .16s ease;
 }
-.news-card:hover{
-  transform:translateY(-2px);
-  box-shadow:0 4px 12px rgba(0,0,0,.07);
-}
-.news-thumb{
-  position:relative;
-  height:106px;
-  overflow:hidden;
-  background:#111;
-}
+.news-card:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(36,74,25,.1)}
+.news-thumb{position:relative;height:106px;overflow:hidden;background:#142411}
 .news-thumb::after{
   content:"";
   position:absolute;
   inset:auto 0 0;
-  height:44px;
-  background:linear-gradient(180deg,transparent,rgba(0,0,0,.55));
+  height:42px;
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,.6));
   pointer-events:none;
 }
-.news-thumb img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-.news-thumb .ed-tag{
-  position:absolute;
-  left:7px;
-  bottom:7px;
-  z-index:2;
-  font-size:.58rem;
-  padding:2px 6px;
-  margin:0;
-}
-.news-card-body{
-  padding:9px 10px 11px;
-  display:flex;
-  flex-direction:column;
-  gap:5px;
-  flex:1;
-}
+.news-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.news-thumb .ed-tag{position:absolute;left:7px;bottom:7px;z-index:2;font-size:.57rem;padding:2px 6px;margin:0}
+.news-card-body{padding:9px 10px 10px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;flex:1}
 .news-card h3{
   margin:0;
   font-size:.79rem;
@@ -803,125 +857,225 @@ a{color:inherit}
   -webkit-box-orient:vertical;
   overflow:hidden;
 }
-.news-card:hover h3{color:var(--red-main)}
+.news-card:hover h3{color:var(--olive-main)}
+.card-source-credit{
+  font-size:.67rem;
+  color:var(--muted);
+  font-weight:600;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
 
-/* Bottom-Right: SCENIC M1 BRAND CARD (Sempre com você!) */
+/* Bottom-Right: SCENIC M1 BRAND CARD (Real Goiás/Mozarlândia Photo + Brasil Waves) */
 .m1-scenic-card{
   position:relative;
   border-radius:4px;
   overflow:hidden;
-  border:1px solid #D8E2EC;
-  height:208px;
+  border:1px solid #C9D8C5;
+  height:218px;
   background:
-    linear-gradient(180deg, rgba(214,240,255,.92) 0%, rgba(255,255,255,.88) 48%, rgba(16,45,25,.55) 78%, rgba(12,34,18,.82) 100%),
-    url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=700&q=80') center bottom/cover no-repeat;
+    linear-gradient(180deg, rgba(235,248,230,.93) 0%, rgba(255,255,255,.88) 48%, rgba(20,50,16,.72) 78%, rgba(14,36,11,.92) 100%),
+    url('https://goias.gov.br/wp-content/uploads/2026/07/Restaurante-do-Bem-em-Mozarlandia_Secom.jpeg') center bottom/cover no-repeat;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
   text-align:center;
   padding:14px 12px 12px;
-  box-shadow:0 1px 3px rgba(0,0,0,.06);
+  box-shadow:0 1px 4px rgba(0,0,0,.08);
   text-decoration:none;
 }
-.m1-scenic-wave-top{
-  position:absolute;
-  top:0;
-  left:0;
-  width:100%;
-  height:52px;
-  pointer-events:none;
-}
-.m1-scenic-wave-btm{
-  position:absolute;
-  bottom:0;
-  right:0;
-  width:100%;
-  height:36px;
-  pointer-events:none;
-}
-.m1-scenic-content{
-  position:relative;
-  z-index:2;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  margin-top:8px;
-}
-.m1-scenic-title{
-  font-size:.93rem;
-  font-weight:800;
-  color:#0F172A;
-  margin-top:3px;
-  letter-spacing:-.2px;
-  text-shadow:0 1px 0 rgba(255,255,255,.85);
-}
+.m1-scenic-wave-top{position:absolute;top:0;left:0;width:100%;height:52px;pointer-events:none}
+.m1-scenic-wave-btm{position:absolute;bottom:0;right:0;width:100%;height:36px;pointer-events:none}
+.m1-scenic-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;margin-top:8px}
+.m1-scenic-title{font-size:.93rem;font-weight:800;color:#14280E;margin-top:3px;text-shadow:0 1px 0 rgba(255,255,255,.9)}
 .m1-scenic-script{
   margin-top:10px;
   font-family:Georgia,'Times New Roman',serif;
   font-style:italic;
   font-weight:700;
-  font-size:1.05rem;
+  font-size:1.04rem;
+  color:#FEF08A;
+  text-shadow:0 1px 4px rgba(0,0,0,.9);
+}
+
+/* ==========================================================================
+   5. HIGH-IMPACT COMMERCIAL CONVERSION ARENA ("É AQUI QUE VENDEMOS")
+   ========================================================================== */
+.sales-arena{
+  margin:26px 0 30px;
+  background:linear-gradient(135deg, #173310 0%, #244D19 52%, #1B3B13 100%);
+  border:2px solid var(--gold-bright);
+  border-radius:8px;
+  padding:18px 20px 20px;
+  box-shadow:0 10px 26px rgba(24,51,16,.18);
   color:#FFFFFF;
-  text-shadow:0 1px 4px rgba(0,0,0,.85), 0 0 10px rgba(0,0,0,.45);
 }
-
-/* LOWER SECTIONS */
-.news-grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:14px;
-}
-.news-grid .news-thumb{height:132px}
-.news-grid .news-card h3{font-size:.88rem}
-
-.partner-strip{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:14px;
-  margin:26px 0 8px;
-}
-.ad-banner{
-  background:var(--card-soft);
-  border:1px solid var(--border);
-  border-left:4px solid var(--red-main);
-  padding:14px 18px;
+.sales-arena-header{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:14px;
-  border-radius:4px;
+  flex-wrap:wrap;
+  gap:10px;
+  padding-bottom:14px;
+  margin-bottom:16px;
+  border-bottom:1px solid rgba(250,204,21,.3);
 }
+.sales-arena-badge{
+  background:var(--gold-bright);
+  color:#14280E;
+  font-weight:900;
+  font-size:.82rem;
+  padding:5px 12px;
+  border-radius:4px;
+  letter-spacing:.4px;
+  text-transform:uppercase;
+}
+.sales-arena-sub{
+  font-size:.82rem;
+  color:#FEF9C3;
+  font-weight:600;
+}
+.sales-cards-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+.sale-feature-card{
+  position:relative;
+  background:#FFFFFF;
+  color:var(--text);
+  border-radius:7px;
+  padding:20px 20px 18px;
+  border:2px solid rgba(250,204,21,.85);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:12px;
+  box-shadow:0 6px 18px rgba(0,0,0,.16);
+}
+.sale-ribbon{
+  position:absolute;
+  top:-11px;
+  right:16px;
+  background:#15803D;
+  color:#FFFFFF;
+  font-size:.68rem;
+  font-weight:900;
+  padding:3px 10px;
+  border-radius:999px;
+  letter-spacing:.4px;
+  box-shadow:0 2px 6px rgba(0,0,0,.18);
+}
+.sale-ribbon-amber{
+  background:#B45309;
+  color:#FEF08A;
+}
+.sale-card-top{display:flex;align-items:center;gap:13px}
+.sale-icon-medal{
+  width:52px;
+  height:52px;
+  border-radius:10px;
+  background:linear-gradient(135deg,#FEF9C3,#FDE047);
+  border:2px solid #EAB308;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.75rem;
+  flex-shrink:0;
+}
+.sale-kicker{
+  display:block;
+  font-size:.69rem;
+  font-weight:800;
+  color:#15803D;
+  letter-spacing:.45px;
+  text-transform:uppercase;
+}
+.sale-card-top h3{
+  margin:2px 0 0;
+  font-size:1.12rem;
+  line-height:1.22;
+  font-weight:900;
+  color:#14280E;
+}
+.sale-pitch{
+  margin:0;
+  font-size:.88rem;
+  line-height:1.45;
+  color:#374151;
+}
+.sale-pills{display:flex;flex-wrap:wrap;gap:6px}
+.sale-pills span{
+  background:#F2F7F0;
+  border:1px solid #C8DEC2;
+  color:#1E4615;
+  font-size:.73rem;
+  font-weight:700;
+  padding:4px 9px;
+  border-radius:999px;
+}
+.sale-cta-row{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-top:2px;
+}
+.sale-cta-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  padding:13px 18px;
+  border-radius:6px;
+  text-decoration:none;
+  font-weight:900;
+  font-size:.93rem;
+  letter-spacing:.2px;
+  text-align:center;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.sale-cta-gold{
+  background:linear-gradient(180deg,#22C55E 0%,#15803D 100%);
+  color:#FFFFFF;
+  border-bottom:3px solid #14532D;
+  box-shadow:0 4px 12px rgba(21,128,61,.32);
+}
+.sale-cta-amber{
+  background:linear-gradient(180deg,#FACC15 0%,#EAB308 100%);
+  color:#14280E;
+  border-bottom:3px solid #A16207;
+  box-shadow:0 4px 12px rgba(234,179,8,.36);
+}
+.sale-cta-btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.sale-trust{text-align:center;font-size:.73rem;color:var(--muted);font-weight:600}
+
+/* LOWER GRIDS */
+.news-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.news-grid .news-thumb{height:136px}
+.news-grid .news-card h3{font-size:.88rem}
+
 .btn{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  background:var(--red-main);
-  color:#FFFFFF;
+  background:var(--olive-main);
+  color:#FEF08A;
   padding:8px 14px;
   border-radius:4px;
   text-decoration:none;
-  font-weight:700;
+  font-weight:800;
   font-size:.81rem;
   border:0;
   cursor:pointer;
   white-space:nowrap;
-  transition:background .15s;
 }
-.btn:hover{background:var(--red-deep)}
-.btn-outline{
-  background:#FFFFFF;
-  color:var(--red-main);
-  border:1px solid var(--red-main);
-}
-.btn-outline:hover{background:#FEF2F2}
+.btn:hover{background:var(--olive-deep)}
+.btn-outline{background:#FFFFFF;color:var(--olive-main);border:1px solid var(--olive-main)}
+.btn-outline:hover{background:#F2F7F0}
 
-.maps-grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:12px;
-  margin:12px 0;
-}
+.maps-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
 .map-card{
   border:1px solid var(--border);
   border-radius:4px;
@@ -931,52 +1085,69 @@ a{color:inherit}
   flex-direction:column;
   justify-content:space-between;
   gap:10px;
-  transition:border-color .15s, box-shadow .15s;
 }
-.map-card:hover{
-  border-color:#FCA5A5;
-  box-shadow:0 3px 10px rgba(0,0,0,.04);
-}
+.map-card:hover{border-color:var(--olive-main);box-shadow:0 3px 10px rgba(36,74,25,.08)}
 .map-card h3{margin:0;font-size:.9rem;font-weight:800;color:var(--text)}
 .map-card p{margin:4px 0 0;font-size:.79rem;color:var(--muted);line-height:1.38}
 
-/* DRAWER / SEARCH FILTER NOTICE */
+.source-credit-box{
+  margin-top:18px;
+  padding:12px 15px;
+  background:#F4F8F2;
+  border-left:4px solid var(--gold-main);
+  border-radius:4px;
+  font-size:.9rem;
+}
+.source-credit-box a{color:var(--olive-main);font-weight:700}
+
+.share-bar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.share-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:7px 13px;
+  border-radius:4px;
+  font-size:.8rem;
+  font-weight:800;
+  text-decoration:none;
+  color:#FFFFFF;
+}
+
 .search-status{
   display:none;
   margin:14px 0 4px;
   padding:10px 14px;
-  background:#FEF2F2;
-  border:1px solid #FECACA;
+  background:#F2F7F0;
+  border:1px solid #BBD6B3;
   border-radius:4px;
   font-size:.85rem;
-  color:#991B1B;
-  font-weight:600;
+  color:var(--olive-main);
+  font-weight:700;
 }
 
 .site-footer{
-  background:#141414;
-  color:#D4D4D8;
+  background:#111F0D;
+  color:#D7E2D4;
   margin-top:40px;
   padding:26px 0;
   font-size:.83rem;
-  border-top:4px solid var(--red-main);
+  border-top:4px solid var(--gold-bright);
 }
 .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
 .footer-links{display:flex;gap:16px;flex-wrap:wrap}
-.footer-links a{color:#E4E4E7;text-decoration:none;font-weight:600}
-.footer-links a:hover{color:#FFFFFF;text-decoration:underline}
+.footer-links a{color:#FEF08A;text-decoration:none;font-weight:600}
+.footer-links a:hover{text-decoration:underline}
 
 @media(max-width:1080px){
   .fold-matrix{grid-template-columns:1fr}
   .sidebar-box,.sec-list{height:auto}
   .news-grid-5{grid-template-columns:repeat(3,1fr)}
-  .news-grid,.maps-grid{grid-template-columns:repeat(2,1fr)}
-  .partner-strip{grid-template-columns:1fr}
+  .news-grid,.maps-grid,.sales-cards-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:760px){
   .header-grid{flex-wrap:wrap}
-  .hero-pair{grid-template-columns:1fr}
-  .lead-story{height:310px}
+  .hero-pair,.sales-cards-grid{grid-template-columns:1fr}
+  .lead-story{height:315px}
   .news-grid-5,.news-grid,.maps-grid{grid-template-columns:1fr}
   .search-form{width:100%}
   .header-right{width:100%;justify-content:space-between}
@@ -985,20 +1156,17 @@ a{color:inherit}
 fs.writeFileSync(path.join(outDir, 'styles.css'), css);
 
 const WEATHER_SVG = `<svg width="36" height="30" viewBox="0 0 44 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <circle cx="16" cy="14" r="7" fill="#FFD400"/>
-  <g stroke="#FFD400" stroke-width="2" stroke-linecap="round">
-    <line x1="16" y1="3" x2="16" y2="5.2"/>
-    <line x1="6" y1="14" x2="8.2" y2="14"/>
-    <line x1="8.8" y1="6.8" x2="10.4" y2="8.4"/>
-    <line x1="23.2" y1="6.8" x2="21.6" y2="8.4"/>
+  <circle cx="16" cy="14" r="7" fill="#FACC15"/>
+  <g stroke="#FACC15" stroke-width="2" stroke-linecap="round">
+    <line x1="16" y1="3" x2="16" y2="5.2"/><line x1="6" y1="14" x2="8.2" y2="14"/><line x1="8.8" y1="6.8" x2="10.4" y2="8.4"/><line x1="23.2" y1="6.8" x2="21.6" y2="8.4"/>
   </g>
   <path d="M13 29H33.5C37.1 29 40 26.2 40 22.7C40 19.4 37.4 16.7 34.1 16.5C33.1 12.2 29.2 9 24.6 9C19.5 9 15.3 12.8 14.9 17.8C11.6 18.2 9 21 9 24.4C9 27 10.8 29 13 29Z" fill="#FFFFFF"/>
 </svg>`;
 
 const CHART_BARS_SVG = `<svg width="16" height="16" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <rect x="1" y="10" width="3.6" height="7" rx="0.8" fill="#C81005"/>
-  <rect x="7.2" y="6" width="3.6" height="11" rx="0.8" fill="#C81005"/>
-  <rect x="13.4" y="1.5" width="3.6" height="15.5" rx="0.8" fill="#C81005"/>
+  <rect x="1" y="10" width="3.6" height="7" rx="0.8" fill="#244A19"/>
+  <rect x="7.2" y="6" width="3.6" height="11" rx="0.8" fill="#16A34A"/>
+  <rect x="13.4" y="1.5" width="3.6" height="15.5" rx="0.8" fill="#CA8A04"/>
 </svg>`;
 
 const HOME_ICON_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2L2.5 11.2H5.5V20.5H10.2V14.8H13.8V20.5H18.5V11.2H21.5L12 3.2Z"/></svg>`;
@@ -1032,16 +1200,18 @@ const layout = (title, desc, canonicalPath, bodyHtml, extraHead = '') => `<!DOCT
   <div class="utility-bar">
     <div class="container utility-inner">
       <div class="utility-links">
-        <a href="/" class="u-blue">m1.goias</a>
-        <a href="/cidades/mozarlandia" class="u-red">m1</a>
-        <a href="/editorias/agro" class="u-green">agro</a>
-        <a href="/editorias/esportes" class="u-orange">esportes</a>
-        <a href="/#servicos" class="u-crimson">mozarlândia maps</a>
+        <a href="/" class="u-olive">m1.goias</a>
+        <a href="/editorias/agro" class="u-green">agro forte</a>
+        <a href="/editorias/seguranca" class="u-gold">polícia &amp; justiça</a>
+        <a href="/#servicos" class="u-blue">mozarlândia maps</a>
+        <a href="https://www.radios.com.br/aovivo/radio-fm-2000/192464" target="_blank" rel="noopener" class="u-radio">📻 Rádio FM 2000 Ao Vivo</a>
       </div>
-      <a href="/cadastrar" class="utility-login" aria-label="Entrar ou Anunciar">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.34 0-10 1.68-10 5v2h20v-2c0-3.32-6.66-5-10-5z"/></svg>
-        <span>Entrar</span>
-      </a>
+      <div class="utility-right">
+        <a href="/cadastrar" class="utility-login">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.34 0-10 1.68-10 5v2h20v-2c0-3.32-6.66-5-10-5z"/></svg>
+          <span>Anuncie / Entrar</span>
+        </a>
+      </div>
     </div>
   </div>
 
@@ -1049,7 +1219,7 @@ const layout = (title, desc, canonicalPath, bodyHtml, extraHead = '') => `<!DOCT
     <div class="container header-grid">
       <div class="brand-left">
         <button type="button" class="menu-btn" onclick="document.getElementById('servicos')?document.getElementById('servicos').scrollIntoView({behavior:'smooth'}):window.location.href='/#servicos'">
-          <svg width="20" height="16" viewBox="0 0 22 16" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="1" y1="2" x2="21" y2="2"/><line x1="1" y1="8" x2="21" y2="8"/><line x1="1" y1="14" x2="21" y2="14"/></svg>
+          <svg width="20" height="16" viewBox="0 0 22 16" fill="none" stroke="#FEF08A" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="1" y1="2" x2="21" y2="2"/><line x1="1" y1="8" x2="21" y2="8"/><line x1="1" y1="14" x2="21" y2="14"/></svg>
           <span>MENU</span>
         </button>
         <a href="/" class="m1-logo-link" aria-label="M1 Portal Mozarlândia Goiás">
@@ -1057,7 +1227,7 @@ const layout = (title, desc, canonicalPath, bodyHtml, extraHead = '') => `<!DOCT
         </a>
         <div class="brand-text">
           <div class="brand-title">Portal Mozarlândia Goiás</div>
-          <div class="brand-slogan">Informação de qualidade, sempre com você!</div>
+          <div class="brand-slogan">Informação em tempo real • A força do Agro e de Goiás!</div>
         </div>
       </div>
 
@@ -1071,7 +1241,7 @@ const layout = (title, desc, canonicalPath, bodyHtml, extraHead = '') => `<!DOCT
         <div class="weather-hdr" title="Clima em tempo real em Mozarlândia - GO (Open-Meteo)">
           ${WEATHER_SVG}
           <div>
-            <div class="weather-temp" id="clima-hdr-temp">28°C</div>
+            <div class="weather-temp" id="clima-hdr-temp">27°C</div>
             <div class="weather-city">Mozarlândia - GO</div>
           </div>
         </div>
@@ -1082,18 +1252,26 @@ const layout = (title, desc, canonicalPath, bodyHtml, extraHead = '') => `<!DOCT
   <nav class="nav-bar" id="navBar">
     <div class="container nav-scroll">
       <a href="/" aria-label="Início">${HOME_ICON_SVG}</a>
-      <a href="/editorias/goias">Goiás</a>
-      <a href="/cidades/mozarlandia">Mozarlândia</a>
-      <a href="/editorias/politica">Política</a>
-      <a href="/editorias/economia">Economia</a>
       <a href="/editorias/agro">Agro</a>
+      <a href="/editorias/mozarlandia">Mozarlândia</a>
+      <a href="/editorias/goias">Goiás</a>
+      <a href="/editorias/seguranca">Polícia &amp; Segurança</a>
+      <a href="/editorias/economia">Economia</a>
+      <a href="/editorias/politica">Política</a>
       <a href="/editorias/esportes">Esportes</a>
-      <a href="/editorias/seguranca">Segurança</a>
-      <a href="/editorias/tecnologia">Tecnologia</a>
       <a href="/editorias/saude">Saúde</a>
-      <a href="/#regioes">Mais ▾</a>
+      <a href="/editorias/tecnologia">Tecnologia</a>
+      <a href="/#ofertas-agro" class="nav-vitrine-pill">🛒 Vitrine Agro &amp; Pesca</a>
     </div>
   </nav>
+
+  <div class="live-ticker-bar">
+    <div class="container live-ticker-inner">
+      <span class="live-pill"><span class="live-dot"></span> TEMPO REAL</span>
+      <a id="liveTickerLink" class="live-ticker-link" href="/${esc(lead?.slug || '')}">${esc(lead?.title || '')} — Fonte: ${esc(lead?.source || '')}</a>
+      <span id="liveSyncStatus" class="live-sync-label">Sincronizado com G1-GO, PC-GO, Governo-GO e CNN</span>
+    </div>
+  </div>
 
   <main class="container">${bodyHtml}</main>
 
@@ -1102,8 +1280,8 @@ const layout = (title, desc, canonicalPath, bodyHtml, extraHead = '') => `<!DOCT
       <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
         ${renderM1EmblemSvg('ftr', 76, 34)}
         <div>
-          <strong style="color:#fff;">Portal Mozarlândia Goiás</strong> · Informação de qualidade, sempre com você!<br>
-          <small>Notícias reais com fonte verificada, serviços no Google Maps de Mozarlândia e 7 cidades no raio de 300 km.</small>
+          <strong style="color:#fff;">Portal Mozarlândia Goiás (M1)</strong> · Verde e Amarelo, a força do Agro!<br>
+          <small>Notícias em tempo real com fotos originais e crédito integral às fontes oficiais (G1, PC-GO, PM-GO, Governo-GO, Diário de Goiás, CNN e Agência Brasil).</small>
         </div>
       </div>
       <div class="footer-links">
@@ -1127,6 +1305,39 @@ const layout = (title, desc, canonicalPath, bodyHtml, extraHead = '') => `<!DOCT
             if(hdr) hdr.textContent=deg;
           }
         }).catch(function(){});
+
+      // Real-time Edge API sync every 2 minutes (/api/live)
+      var liveItems=[];
+      var tickerIdx=0;
+      var tickerEl=document.getElementById('liveTickerLink');
+      var syncEl=document.getElementById('liveSyncStatus');
+      function rotateTicker(){
+        if(!tickerEl||!liveItems.length) return;
+        var it=liveItems[tickerIdx%liveItems.length];
+        tickerIdx++;
+        tickerEl.textContent='['+it.category+'] '+it.title+' — Fonte: '+it.source;
+        tickerEl.href=it.sourceUrl;
+        tickerEl.target='_blank';
+        tickerEl.rel='noopener';
+      }
+      function pullLiveEdge(){
+        fetch('/api/live')
+          .then(function(r){return r.ok?r.json():null;})
+          .then(function(data){
+            if(data&&Array.isArray(data.items)&&data.items.length){
+              liveItems=data.items;
+              rotateTicker();
+              if(syncEl){
+                var d=new Date();
+                var hh=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+                syncEl.textContent='⚡ Ao vivo ('+hh+') • '+data.items.length+' fontes ativas';
+              }
+            }
+          }).catch(function(){});
+      }
+      pullLiveEdge();
+      setInterval(rotateTicker, 6500);
+      setInterval(pullLiveEdge, 120000);
 
       var form=document.getElementById('m1SearchForm');
       var input=document.getElementById('qInput');
@@ -1192,7 +1403,7 @@ const renderServiceGrid = (cityRaw) =>
         <h3>${cat.icon} ${esc(cat.name)}</h3>
         <p>${esc(cat.items)} em ${esc(cityRaw)} - GO.</p>
       </div>
-      <a class="btn btn-outline" href="${mapsUrl}" target="_blank" rel="noopener">📍 Ver no Google Maps →</a>
+      <a class="btn btn-outline" href="${mapsUrl}" target="_blank" rel="noopener">📍 Ver no Google Maps &rarr;</a>
     </div>`;
   }).join('');
 
@@ -1208,7 +1419,7 @@ const homeBody = `
             <span class="ed-tag">${esc(lead.category)}</span>
             <h2>${esc(lead.title)}</h2>
             <p>${esc(lead.description)}</p>
-            <span class="lead-meta">${CLOCK_SVG} ${esc(lead.relTime)} &bull; ${esc(lead.source)}</span>
+            <span class="lead-meta">${CLOCK_SVG} ${esc(lead.relTime)} &bull; Fonte: ${esc(lead.source)}</span>
           </div>
         </a>
 
@@ -1219,7 +1430,7 @@ const homeBody = `
               <div>
                 <span class="sec-cat">${esc(a.category)}</span>
                 <h3>${esc(a.title)}</h3>
-                <span class="sec-meta">${CLOCK_SVG} ${esc(a.relTime)} &bull; ${esc(a.source)}</span>
+                <span class="sec-meta">${CLOCK_SVG} ${esc(a.relTime)} &bull; Fonte: ${esc(a.source)}</span>
               </div>
             </a>
           `).join('')}
@@ -1228,7 +1439,7 @@ const homeBody = `
 
       <div id="ultimas">
         <div class="section-head">
-          <h2>ÚLTIMAS NOTÍCIAS</h2>
+          <h2>ÚLTIMAS NOTÍCIAS EM TEMPO REAL</h2>
           <a href="/editorias/goias" class="see-all-link">Ver todas as notícias &rarr;</a>
         </div>
         <div class="news-grid-5">
@@ -1240,6 +1451,7 @@ const homeBody = `
               </div>
               <div class="news-card-body">
                 <h3>${esc(a.title)}</h3>
+                <span class="card-source-credit">📌 ${esc(a.source)}</span>
               </div>
             </a>
           `).join('')}
@@ -1249,7 +1461,7 @@ const homeBody = `
 
     <aside class="fold-side">
       <div class="sidebar-box">
-        <h3 class="sidebar-title">${CHART_BARS_SVG} <span>MAIS LIDAS</span></h3>
+        <h3 class="sidebar-title">${CHART_BARS_SVG} <span>MAIS LIDAS AGORA</span></h3>
         <div class="rank-list">
           ${topFiveRead.map((a, i) => `
             <a href="/${a.slug}" class="rank-item">
@@ -1262,8 +1474,8 @@ const homeBody = `
 
       <a href="/cidades/mozarlandia" class="m1-scenic-card" aria-label="M1 Portal Mozarlândia Goiás — Sempre com você!">
         <svg class="m1-scenic-wave-top" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 0H300V12C225 4 140 16 0 48V0Z" fill="#0D8A38"/>
-          <path d="M0 36C110 14 205 6 300 10V18C205 14 115 24 0 48V36Z" fill="#FFD000"/>
+          <path d="M0 0H300V12C225 4 140 16 0 48V0Z" fill="#244A19"/>
+          <path d="M0 36C110 14 205 6 300 10V18C205 14 115 24 0 48V36Z" fill="#FACC15"/>
         </svg>
         <div class="m1-scenic-content">
           ${renderM1EmblemSvg('card', 142, 62, true)}
@@ -1271,37 +1483,23 @@ const homeBody = `
           <div class="m1-scenic-script">Sempre com você!</div>
         </div>
         <svg class="m1-scenic-wave-btm" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M120 40C185 22 245 14 300 16V40H120Z" fill="#0D8A38" fill-opacity="0.88"/>
-          <path d="M95 40C165 25 235 16 300 14V21C238 23 175 30 118 40H95Z" fill="#FFD000"/>
+          <path d="M120 40C185 22 245 14 300 16V40H120Z" fill="#244A19" fill-opacity="0.9"/>
+          <path d="M95 40C165 25 235 16 300 14V21C238 23 175 30 118 40H95Z" fill="#FACC15"/>
         </svg>
       </a>
     </aside>
   </section>
 
-  <div class="partner-strip">
-    <div class="ad-banner" style="border-left-color:#15803d;">
-      <div>
-        <strong style="font-size:.92rem;">🚜 Vitrine Shopee Agro &amp; Pesca (+150 Produtos Selecionados)</strong><br>
-        <small style="color:var(--muted);">Equipamentos rurais, energia solar, ferramentas e tralha com entrega rápida em Mozarlândia e Goiás.</small>
-      </div>
-      <a class="btn" style="background:#15803d;" data-track-shopee="1" data-label="m1_home_shopee" href="${makeShopeeUrl('m1_home', 'vitrine_agro')}" rel="nofollow sponsored noopener" target="_blank">Ver Vitrine Agro &rarr;</a>
-    </div>
-
-    <div class="ad-banner" style="border-left-color:#0284c7;">
-      <div>
-        <strong style="font-size:.92rem;">🎣 Pescador Raiz — Massas, Iscas &amp; Segredos do Rio Araguaia</strong><br>
-        <small style="color:var(--muted);">Receitas testadas para aumentar suas capturas em Mozarlândia, Aruanã, Nova Crixás e Luiz Alves.</small>
-      </div>
-      <a class="btn" style="background:#0284c7;" data-track-pesca="1" data-label="m1_home_pesca" href="${makePescaUrl('m1_home', 'pescador_raiz')}" rel="nofollow sponsored noopener" target="_blank">Acessar Pescador Raiz &rarr;</a>
-    </div>
+  <div id="ofertas-agro">
+    ${renderCommercialShowcase('home')}
   </div>
 
   <div class="section-head section-head-spaced">
-    <h2>MAIS NOTÍCIAS POR EDITORIA</h2>
-    <a href="/editorias/mozarlandia" class="see-all-link">Cobertura Regional &rarr;</a>
+    <h2>PLANTÃO POR EDITORIAS (FOTOS &amp; FONTES VERIFICADAS)</h2>
+    <a href="/editorias/mozarlandia" class="see-all-link">Ver Mozarlândia &amp; Região &rarr;</a>
   </div>
   <div class="news-grid">
-    ${articles.slice(8, 16).map((a) => `
+    ${remainingNews.map((a) => `
       <a href="/${a.slug}" class="news-card" data-searchable="1">
         <div class="news-thumb">
           <img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy">
@@ -1309,7 +1507,7 @@ const homeBody = `
         </div>
         <div class="news-card-body">
           <h3>${esc(a.title)}</h3>
-          <span class="sec-meta">${CLOCK_SVG} ${esc(a.relTime)} &bull; ${esc(a.source)}</span>
+          <span class="sec-meta">${CLOCK_SVG} ${esc(a.relTime)} &bull; Fonte: ${esc(a.source)}</span>
         </div>
       </a>
     `).join('')}
@@ -1317,7 +1515,7 @@ const homeBody = `
 
   <div class="section-head section-head-spaced" id="servicos">
     <h2>GUIA MOZARLÂNDIA - GO NO GOOGLE MAPS (1º LUGAR)</h2>
-    <a href="/cidades/mozarlandia" class="see-all-link">Abrir página de Mozarlândia &rarr;</a>
+    <a href="/cidades/mozarlandia" class="see-all-link">Abrir página completa de Mozarlândia &rarr;</a>
   </div>
   <div class="maps-grid">${renderServiceGrid('Mozarlândia')}</div>
 
@@ -1327,9 +1525,9 @@ const homeBody = `
   </div>
   <div class="maps-grid">
     ${CITIES.map((c, idx) => `
-      <div class="map-card" data-searchable="1" style="${idx === 0 ? 'border-color:var(--red-main);background:#FFFDFD;' : ''}">
+      <div class="map-card" data-searchable="1" style="${idx === 0 ? 'border:2px solid var(--olive-main);background:#F8FAF7;' : ''}">
         <div>
-          <small style="color:var(--red-main);font-weight:800;text-transform:uppercase;font-size:.7rem;">${esc(c.dist)}</small>
+          <small style="color:var(--olive-main);font-weight:800;text-transform:uppercase;font-size:.7rem;">${esc(c.dist)}</small>
           <h3 style="margin-top:3px;">${esc(c.name)}</h3>
           <p>${esc(c.desc)}</p>
         </div>
@@ -1343,7 +1541,7 @@ fs.writeFileSync(
   path.join(outDir, 'index.html'),
   layout(
     `${SITE.short} — ${SITE.name} | ${SITE.slogan}`,
-    'Notícias reais em tempo real, guia completo de serviços no Google Maps, agro e pesca em Mozarlândia - GO e cidades num raio de 300 km.',
+    'Notícias reais em tempo real, guia completo de serviços no Google Maps, vitrine agro e pesca em Mozarlândia - GO e cidades num raio de 300 km.',
     '/',
     homeBody
   )
@@ -1368,15 +1566,16 @@ for (const e of EDITORIAS) {
           </div>
           <div class="news-card-body">
             <h3>${esc(a.title)}</h3>
-            <span class="sec-meta">${CLOCK_SVG} ${esc(a.relTime)} &bull; ${esc(a.source)}</span>
+            <span class="sec-meta">${CLOCK_SVG} ${esc(a.relTime)} &bull; Fonte: ${esc(a.source)}</span>
           </div>
         </a>
       `).join('')}
     </div>
+    ${renderCommercialShowcase(`editoria_${e.slug}`)}
   `;
   fs.writeFileSync(
     path.join(outDir, 'editorias', `${e.slug}.html`),
-    layout(`${e.name} | M1 ${SITE.name}`, `Notícias verificadas de ${e.name} no Portal M1 Mozarlândia Goiás.`, u, eBody)
+    layout(`${e.name} | M1 ${SITE.name}`, `Notícias verificadas de ${e.name} com fotos reais e fonte oficial no Portal M1 Mozarlândia Goiás.`, u, eBody)
   );
 }
 
@@ -1388,17 +1587,8 @@ for (const c of CITIES) {
       <h2>${esc(c.name)} (${esc(c.dist)})</h2>
       <a href="/" class="see-all-link">&larr; Voltar para a Capa M1</a>
     </div>
-    <p style="color:var(--text-soft);margin:0 0 14px;">${esc(c.desc)}</p>
-    <div class="partner-strip" style="margin-top:12px;">
-      <div class="ad-banner" style="border-left-color:#15803d;">
-        <div><strong>🚜 Vitrine Shopee Agro &amp; Pesca — Entrega em ${esc(c.raw)}</strong><br><small style="color:var(--muted);">Mais de 150 equipamentos rurais, pesca e energia solar.</small></div>
-        <a class="btn" style="background:#15803d;" data-track-shopee="1" data-label="m1_city_${esc(c.slug)}" href="${makeShopeeUrl(`city_${c.slug}`, 'vitrine_agro')}" rel="nofollow sponsored noopener" target="_blank">Abrir Vitrine &rarr;</a>
-      </div>
-      <div class="ad-banner" style="border-left-color:#0284c7;">
-        <div><strong>🎣 Pescador Raiz — Massas e Técnicas para o Araguaia</strong><br><small style="color:var(--muted);">Ideal para pescarias saindo de ${esc(c.raw)}.</small></div>
-        <a class="btn" style="background:#0284c7;" data-track-pesca="1" data-label="m1_pesca_${esc(c.slug)}" href="${makePescaUrl(`city_${c.slug}`, 'pescador_raiz')}" rel="nofollow sponsored noopener" target="_blank">Ver Guia de Pesca &rarr;</a>
-      </div>
-    </div>
+    <p style="color:var(--text-soft);margin:0 0 12px;">${esc(c.desc)}</p>
+    ${renderCommercialShowcase(`city_${c.slug}`)}
     <div class="maps-grid">${renderServiceGrid(c.raw)}</div>
   `;
   fs.writeFileSync(
@@ -1410,37 +1600,52 @@ for (const c of CITIES) {
 for (const a of articles) {
   const u = `/${a.slug}`;
   urls.push(u);
+  const fullArticleUrl = `${SITE.url}${u}`;
+  const waShare = `https://api.whatsapp.com/send?text=${encodeURIComponent(`${a.title} — Veja no Portal M1 Mozarlândia: ${fullArticleUrl}`)}`;
+  const fbShare = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(fullArticleUrl)}`;
   const newsSchema = {
     '@context': 'https://schema.org',
     '@type': 'NewsArticle',
     headline: a.title,
     description: a.description,
-    image: [a.image && a.image.startsWith('/') ? `${SITE.url}${a.image}` : a.image],
+    image: [a.image],
     datePublished: a.publishedIso,
     dateModified: a.publishedIso,
-    author: { '@type': 'Organization', name: a.source },
+    author: { '@type': 'Organization', name: a.source, url: a.sourceUrl },
     publisher: { '@type': 'Organization', name: SITE.name },
   };
   const related = articles.filter((x) => x.slug !== a.slug).slice(0, 4);
   const aBody = `
     <div class="fold-matrix" style="margin-top:20px;">
       <article style="min-width:0;">
-        <p style="margin:0 0 10px;font-size:.82rem;color:var(--muted);"><a href="/" style="color:var(--red-main);font-weight:700;text-decoration:none;">Início</a> &rsaquo; <a href="/editorias/${a.categorySlug}" style="color:var(--red-main);font-weight:700;text-decoration:none;">${esc(a.category)}</a></p>
+        <p style="margin:0 0 10px;font-size:.82rem;color:var(--muted);"><a href="/" style="color:var(--olive-main);font-weight:800;text-decoration:none;">Início</a> &rsaquo; <a href="/editorias/${a.categorySlug}" style="color:var(--olive-main);font-weight:800;text-decoration:none;">${esc(a.category)}</a></p>
         <span class="ed-tag">${esc(a.category)}</span>
         <h1 style="margin:10px 0 10px;font-size:clamp(1.55rem,2.8vw,2.15rem);line-height:1.16;letter-spacing:-.4px;">${esc(a.title)}</h1>
         <p style="color:var(--text-soft);font-size:1.04rem;line-height:1.5;margin:0 0 12px;">${esc(a.description)}</p>
-        <p style="font-size:.82rem;color:var(--muted);border-bottom:1px solid var(--border);padding-bottom:12px;display:flex;align-items:center;gap:6px;">
-          ${CLOCK_SVG} <span>${esc(a.relTime)} (${esc(a.publishedAt)}) &bull; Fonte verificada: <strong>${esc(a.source)}</strong></span>
+        <p style="font-size:.83rem;color:var(--muted);border-bottom:1px solid var(--border);padding-bottom:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          ${CLOCK_SVG} <span>${esc(a.relTime)} (${esc(a.publishedAt)}) &bull; <strong>Créditos / Fonte Oficial:</strong> <a href="${esc(a.sourceUrl)}" target="_blank" rel="noopener nofollow" style="color:var(--olive-main);font-weight:800;">${esc(a.source)} &nearr;</a></span>
         </p>
-        <img src="${esc(a.image)}" alt="${esc(a.title)}" style="width:100%;max-height:430px;object-fit:cover;border-radius:4px;margin:14px 0;border:1px solid var(--border);">
+
+        <div class="share-bar">
+          <a class="share-btn" style="background:#16A34A;" href="${waShare}" target="_blank" rel="noopener">📲 Compartilhar no WhatsApp</a>
+          <a class="share-btn" style="background:#1877F2;" href="${fbShare}" target="_blank" rel="noopener">👍 Compartilhar no Facebook</a>
+        </div>
+
+        <figure style="margin:14px 0;">
+          <img src="${esc(a.image)}" alt="${esc(a.title)}" style="width:100%;max-height:440px;object-fit:cover;border-radius:5px;border:1px solid var(--border);display:block;">
+          <figcaption style="font-size:.76rem;color:var(--muted);margin-top:5px;">📸 Imagem original / Reprodução creditada: <strong>${esc(a.source)}</strong></figcaption>
+        </figure>
+
         <div style="font-size:1.02rem;line-height:1.75;color:#1F2937;">${a.html}</div>
+
+        ${renderCommercialShowcase('article')}
 
         <div class="section-head section-head-spaced"><h2>NOTÍCIAS RELACIONADAS</h2></div>
         <div class="news-grid">
           ${related.map((r) => `
             <a href="/${r.slug}" class="news-card">
               <div class="news-thumb"><img src="${esc(r.image)}" alt="${esc(r.title)}" loading="lazy"><span class="ed-tag">${esc(r.category)}</span></div>
-              <div class="news-card-body"><h3>${esc(r.title)}</h3></div>
+              <div class="news-card-body"><h3>${esc(r.title)}</h3><span class="card-source-credit">📌 ${esc(r.source)}</span></div>
             </a>
           `).join('')}
         </div>
@@ -1448,7 +1653,7 @@ for (const a of articles) {
 
       <aside class="fold-side" style="justify-content:flex-start;">
         <div class="sidebar-box" style="height:auto;">
-          <h3 class="sidebar-title">${CHART_BARS_SVG} <span>MAIS LIDAS</span></h3>
+          <h3 class="sidebar-title">${CHART_BARS_SVG} <span>MAIS LIDAS AGORA</span></h3>
           <div class="rank-list">
             ${topFiveRead.map((r, i) => `
               <a href="/${r.slug}" class="rank-item">
@@ -1468,11 +1673,11 @@ for (const a of articles) {
 }
 
 const staticPages = [
-  { slug: 'cadastrar', title: 'Anuncie / Cadastrar Empresa ou MEI', body: `<h1>Anuncie ou Cadastre Seu Negócio no M1</h1><p>Sua empresa, comércio local, pousada ou serviço MEI em destaque em <strong>Mozarlândia - GO</strong> e nas 7 cidades da região.</p><p>Envie o nome do estabelecimento, telefone/WhatsApp e link do Google Maps para: <strong>${esc(SITE.email)}</strong>.</p>` },
-  { slug: 'sobre', title: 'Sobre o Portal M1', body: `<h1>Sobre o M1 — Portal Mozarlândia Goiás</h1><p>O <strong>M1 (Portal Mozarlândia Goiás)</strong> reúne notícias verificadas em tempo real com crédito à fonte oficial, previsão meteorológica real de Mozarlândia e guia completo de serviços no Google Maps em um raio de 300 km.</p>` },
-  { slug: 'privacidade', title: 'Política de Privacidade', body: `<h1>Política de Privacidade</h1><p>Utilizamos métricas agregadas via Google Analytics 4 em conformidade com a LGPD, sem coleta indevida de dados sensíveis.</p>` },
-  { slug: 'termos', title: 'Termos de Uso', body: `<h1>Termos de Uso</h1><p>Todas as matérias agregadas via RSS exibem a fonte oficial com link direto para a publicação original. Links comerciais e afiliados são sinalizados com transparência.</p>` },
-  { slug: 'contato', title: 'Contato & Redação', body: `<h1>Contato — M1 Portal Mozarlândia Goiás</h1><p>Redação, pautas regionais e publicidade: <strong>${esc(SITE.email)}</strong>.</p>` },
+  { slug: 'cadastrar', title: 'Anuncie / Cadastrar Empresa ou MEI', body: `<h1>Anuncie ou Cadastre Seu Negócio no M1</h1><p>Sua empresa, comércio local, casa agropecuária, pousada ou serviço MEI em destaque em <strong>Mozarlândia - GO</strong> e nas 7 cidades da região.</p><p>Envie o nome do estabelecimento, telefone/WhatsApp e link do Google Maps para: <strong>${esc(SITE.email)}</strong>.</p>` },
+  { slug: 'sobre', title: 'Sobre o Portal M1', body: `<h1>Sobre o M1 — Portal Mozarlândia Goiás</h1><p>O <strong>M1 (Portal Mozarlândia Goiás)</strong> reúne notícias verificadas em tempo real com foto original e crédito obrigatório à fonte oficial (G1 Goiás, Polícia Civil-GO, PM-GO, SSP-GO, Governo de Goiás, Prefeitura de Mozarlândia, Diário de Goiás, CNN Brasil, Globo Rural e Agência Brasil), além de guia completo de serviços no Google Maps.</p>` },
+  { slug: 'privacidade', title: 'Política de Privacidade', body: `<h1>Política de Privacidade</h1><p>Utilizamos métricas agregadas via Google Analytics 4 em conformidade com a LGPD.</p>` },
+  { slug: 'termos', title: 'Termos de Uso', body: `<h1>Termos de Uso</h1><p>Todas as notícias exibem crédito explícito e link direto para a fonte oficial. Links de parceiros comerciais são sinalizados com transparência.</p>` },
+  { slug: 'contato', title: 'Contato & Redação', body: `<h1>Contato — M1 Portal Mozarlândia Goiás</h1><p>Redação, envio de pautas de Mozarlândia e publicidade: <strong>${esc(SITE.email)}</strong>.</p>` },
 ];
 for (const sp of staticPages) {
   fs.writeFileSync(
