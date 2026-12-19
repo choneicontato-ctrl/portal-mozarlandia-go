@@ -1151,6 +1151,204 @@ a{color:inherit}
   .news-grid-5,.news-grid,.maps-grid{grid-template-columns:1fr}
   .search-form{width:100%}
   .header-right{width:100%;justify-content:space-between}
+}
+
+/* ==========================================================================
+   6. UX, FLUIDITY & PERFORMANCE UPGRADE (EMIL KOWALSKI + GSAP-PERF + RETENTION)
+   ========================================================================== */
+@view-transition{navigation:auto}
+html{scroll-behavior:smooth}
+:root{--ease-out-snappy:cubic-bezier(0.165,0.84,0.44,1)}
+
+#ux-read-bar{
+  position:fixed;
+  top:0;left:0;width:100%;height:3px;
+  background:linear-gradient(90deg,#FACC15 0%,#4ADE80 55%,#FACC15 100%);
+  transform-origin:0 50%;
+  transform:scaleX(0);
+  will-change:transform;
+  z-index:9999;
+  pointer-events:none;
+}
+
+.news-card,.map-card,.sale-feature-card,.sale-cta-btn,.btn,.share-btn,.sec-item,.rank-item{
+  transition:transform .2s var(--ease-out-snappy),opacity .2s var(--ease-out-snappy),box-shadow .2s var(--ease-out-snappy);
+}
+.btn:active,.sale-cta-btn:active,.share-btn:active,.nav-vitrine-pill:active,.ux-jump-pill:active{
+  transform:scale(0.98) !important;
+}
+.live-ticker-link{
+  transition:opacity .22s var(--ease-out-snappy),transform .22s var(--ease-out-snappy);
+}
+.live-ticker-link.is-swapping{
+  opacity:0;
+  transform:translateY(-3px);
+}
+
+.ux-quick-jumps{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  padding:10px 0 2px;
+}
+.ux-quick-jumps::-webkit-scrollbar{display:none}
+.ux-jump-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:5px 11px;
+  border-radius:999px;
+  background:#F4F8F2;
+  border:1px solid #C9D8C5;
+  color:var(--olive-main);
+  font-size:.75rem;
+  font-weight:800;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:transform .18s var(--ease-out-snappy),background .18s var(--ease-out-snappy);
+}
+.ux-jump-pill:hover{background:#E5F0E1;transform:translateY(-1px)}
+.ux-jump-pill-gold{background:#FEF9C3;border-color:#FACC15;color:#14280E}
+
+.ux-recent-bar{
+  display:none;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:10px 0 2px;
+  padding:8px 12px;
+  background:#FAFCF9;
+  border:1px solid var(--border);
+  border-left:4px solid var(--olive-main);
+  border-radius:5px;
+  font-size:.76rem;
+}
+.ux-recent-bar.is-ready{display:flex}
+.ux-recent-label{font-weight:800;color:var(--olive-main);white-space:nowrap}
+.ux-recent-chip{
+  display:inline-block;
+  max-width:230px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  padding:3px 9px;
+  background:#FFFFFF;
+  border:1px solid var(--border);
+  border-radius:999px;
+  color:var(--text);
+  font-weight:700;
+  text-decoration:none;
+  transition:transform .18s var(--ease-out-snappy),border-color .18s var(--ease-out-snappy);
+}
+.ux-recent-chip:hover{border-color:var(--olive-main);color:var(--olive-main);transform:translateY(-1px)}
+
+.ux-trust-strip{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:4px 0 10px;
+}
+.ux-trust-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:3px 9px;
+  border-radius:999px;
+  background:#ECFDF5;
+  border:1px solid #A7F3D0;
+  color:#065F46;
+  font-size:.73rem;
+  font-weight:800;
+}
+.ux-readtime-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:3px 9px;
+  border-radius:999px;
+  background:#F8FAFC;
+  border:1px solid #E2E8F0;
+  color:#334155;
+  font-size:.73rem;
+  font-weight:700;
+}
+
+.ux-next-read{
+  margin:20px 0;
+  padding:14px 16px;
+  background:linear-gradient(135deg,#F4F8F2,#FEFCE8);
+  border:1px solid #C9D8C5;
+  border-left:5px solid var(--olive-main);
+  border-radius:6px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.ux-next-read a{
+  color:var(--olive-main);
+  font-weight:900;
+  text-decoration:none;
+  font-size:.95rem;
+}
+.ux-next-read a:hover{text-decoration:underline}
+
+.ux-reveal{opacity:0;transform:translateY(10px);will-change:transform,opacity}
+.ux-reveal.is-in{opacity:1;transform:translateY(0);transition:opacity .26s var(--ease-out-snappy),transform .26s var(--ease-out-snappy)}
+
+.maps-grid{content-visibility:auto;contain-intrinsic-size:1px 420px}
+
+#ux-toast{
+  position:fixed;
+  left:50%;
+  bottom:22px;
+  transform:translate(-50%,14px) scale(0.96);
+  opacity:0;
+  pointer-events:none;
+  background:#14280E;
+  color:#FEF08A;
+  border:1px solid var(--gold-bright);
+  padding:9px 16px;
+  border-radius:999px;
+  font-size:.82rem;
+  font-weight:800;
+  box-shadow:0 10px 25px rgba(0,0,0,.25);
+  z-index:9999;
+  transition:transform .22s var(--ease-out-snappy),opacity .22s var(--ease-out-snappy);
+}
+#ux-toast.is-open{opacity:1;transform:translate(-50%,0) scale(1)}
+
+#ux-top-btn{
+  position:fixed;
+  right:18px;
+  bottom:20px;
+  width:40px;
+  height:40px;
+  border-radius:999px;
+  border:2px solid var(--gold-bright);
+  background:var(--olive-main);
+  color:#FEF08A;
+  font-size:1.05rem;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 6px 16px rgba(0,0,0,.22);
+  opacity:0;
+  transform:translateY(10px);
+  pointer-events:none;
+  z-index:990;
+  transition:transform .2s var(--ease-out-snappy),opacity .2s var(--ease-out-snappy);
+}
+#ux-top-btn.is-visible{opacity:1;transform:translateY(0);pointer-events:auto}
+#ux-top-btn:hover{background:var(--olive-deep);transform:translateY(-2px)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  .ux-reveal{opacity:1 !important;transform:none !important}
 }`;
 
 fs.writeFileSync(path.join(outDir, 'styles.css'), css);
@@ -1192,11 +1390,13 @@ const layout = (title, desc, canonicalPath, bodyHtml, extraHead = '') => `<!DOCT
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
   ${extraHead}
   <script async src="https://www.googletagmanager.com/gtag/js?id=${esc(SITE.ga4Id)}"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${esc(SITE.ga4Id)}');</script>
 </head>
 <body>
+  <div id="ux-read-bar" aria-hidden="true"></div>
   <div class="utility-bar">
     <div class="container utility-inner">
       <div class="utility-links">
@@ -1236,7 +1436,7 @@ const layout = (title, desc, canonicalPath, bodyHtml, extraHead = '') => `<!DOCT
           <button type="submit" class="search-icon-btn" aria-label="Buscar">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><line x1="20.5" y1="20.5" x2="16.4" y2="16.4"/></svg>
           </button>
-          <input type="search" id="qInput" placeholder="Buscar notícias..." autocomplete="off">
+          <input type="search" id="qInput" placeholder="Buscar notícias ou serviços... (/)" autocomplete="off">
         </form>
         <div class="weather-hdr" title="Clima em tempo real em Mozarlândia - GO (Open-Meteo)">
           ${WEATHER_SVG}
@@ -1273,7 +1473,12 @@ const layout = (title, desc, canonicalPath, bodyHtml, extraHead = '') => `<!DOCT
     </div>
   </div>
 
-  <main class="container">${bodyHtml}</main>
+  <main class="container">
+    <div id="uxRecentBar" class="ux-recent-bar" aria-label="Vistos recentemente"></div>
+    ${bodyHtml}
+  </main>
+  <div id="ux-toast" role="status" aria-live="polite"></div>
+  <button type="button" id="ux-top-btn" aria-label="Voltar ao topo" title="Voltar ao topo" onclick="window.scrollTo({top:0,behavior:'smooth'})">&uarr;</button>
 
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -1315,10 +1520,14 @@ const layout = (title, desc, canonicalPath, bodyHtml, extraHead = '') => `<!DOCT
         if(!tickerEl||!liveItems.length) return;
         var it=liveItems[tickerIdx%liveItems.length];
         tickerIdx++;
-        tickerEl.textContent='['+it.category+'] '+it.title+' — Fonte: '+it.source;
-        tickerEl.href=it.sourceUrl;
-        tickerEl.target='_blank';
-        tickerEl.rel='noopener';
+        tickerEl.classList.add('is-swapping');
+        setTimeout(function(){
+          tickerEl.textContent='['+it.category+'] '+it.title+' — Fonte: '+it.source;
+          tickerEl.href=it.sourceUrl;
+          tickerEl.target='_blank';
+          tickerEl.rel='noopener';
+          tickerEl.classList.remove('is-swapping');
+        }, 170);
       }
       function pullLiveEdge(){
         fetch('/api/live')
@@ -1372,8 +1581,17 @@ const layout = (title, desc, canonicalPath, bodyHtml, extraHead = '') => `<!DOCT
           var u=document.getElementById('ultimas');
           if(u) u.scrollIntoView({behavior:'smooth'});
         });
+        var filterTimer=null;
         input.addEventListener('input',function(){
-          if(!input.value) runFilter('');
+          clearTimeout(filterTimer);
+          var val=input.value;
+          filterTimer=setTimeout(function(){runFilter(val);}, 110);
+        });
+        document.addEventListener('keydown',function(ev){
+          if(ev.key==='/'&&document.activeElement!==input&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement&&document.activeElement.tagName)||'')){
+            ev.preventDefault();
+            input.focus();
+          }
         });
         var params=new URLSearchParams(window.location.search);
         if(params.get('q')){
@@ -1387,7 +1605,111 @@ const layout = (title, desc, canonicalPath, bodyHtml, extraHead = '') => `<!DOCT
         if(s&&typeof gtag==='function'){gtag('event','click_vitrine_shopee',{event_label:s.getAttribute('data-label')||''});}
         var p=e.target&&e.target.closest?e.target.closest('a[data-track-pesca]'):null;
         if(p&&typeof gtag==='function'){gtag('event','click_pescador_raiz',{event_label:p.getAttribute('data-label')||''});}
+        var cp=e.target&&e.target.closest?e.target.closest('[data-copy-url]'):null;
+        if(cp){
+          e.preventDefault();
+          var u=cp.getAttribute('data-copy-url')||window.location.href;
+          if(navigator.clipboard&&navigator.clipboard.writeText){
+            navigator.clipboard.writeText(u).then(function(){showToast('🔗 Link copiado! Compartilhe no WhatsApp ou grupos.');});
+          } else {
+            showToast('🔗 Link pronto: '+u);
+          }
+        }
       });
+
+      var toastEl=document.getElementById('ux-toast');
+      var toastT=null;
+      function showToast(msg){
+        if(!toastEl) return;
+        toastEl.textContent=msg;
+        toastEl.classList.add('is-open');
+        clearTimeout(toastT);
+        toastT=setTimeout(function(){toastEl.classList.remove('is-open');}, 2400);
+      }
+
+      // GPU 60fps Reading Progress Bar + Back-to-Top visibility (batch read -> write)
+      var readBar=document.getElementById('ux-read-bar');
+      var topBtn=document.getElementById('ux-top-btn');
+      var ticking=false;
+      function onScrollFrame(){
+        var sy=window.scrollY||window.pageYOffset||0;
+        var max=Math.max(1,(document.documentElement.scrollHeight||1)-window.innerHeight);
+        var prog=Math.min(1,Math.max(0,sy/max));
+        if(readBar) readBar.style.transform='scaleX('+prog.toFixed(4)+')';
+        if(topBtn){
+          if(sy>520) topBtn.classList.add('is-visible');
+          else topBtn.classList.remove('is-visible');
+        }
+        ticking=false;
+      }
+      window.addEventListener('scroll',function(){
+        if(!ticking){ticking=true;window.requestAnimationFrame(onScrollFrame);}
+      },{passive:true});
+
+      // Instant Hover/Touch Prefetch fallback for browsers without Speculation Rules
+      var prefetched={};
+      function prefetchHref(el){
+        if(!el||!el.href) return;
+        if(el.origin!==window.location.origin||el.pathname===window.location.pathname) return;
+        if(prefetched[el.href]) return;
+        prefetched[el.href]=1;
+        var l=document.createElement('link');
+        l.rel='prefetch';
+        l.href=el.href;
+        document.head.appendChild(l);
+      }
+      document.addEventListener('pointerenter',function(e){
+        var a=e.target&&e.target.closest?e.target.closest('a[href^="/"]'):null;
+        if(a) prefetchHref(a);
+      },true);
+      document.addEventListener('touchstart',function(e){
+        var a=e.target&&e.target.closest?e.target.closest('a[href^="/"]'):null;
+        if(a) prefetchHref(a);
+      },{passive:true});
+
+      // Recently Viewed Memory (localStorage) -> increases pages/session & AdSense/Affiliate views
+      try{
+        var rKey='m1_recent_v1';
+        var curPath=window.location.pathname;
+        var list=JSON.parse(localStorage.getItem(rKey)||'[]');
+        var h1=document.querySelector('article h1');
+        if(curPath!=='/'&&curPath.length>1&&(h1||curPath.indexOf('/cidades/')===0)){
+          var itemTitle=h1?h1.textContent.trim():document.title.split('|')[0].trim();
+          list=list.filter(function(x){return x.p!==curPath;});
+          list.unshift({p:curPath,t:itemTitle});
+          if(list.length>4) list=list.slice(0,4);
+          localStorage.setItem(rKey,JSON.stringify(list));
+        }
+        var showList=list.filter(function(x){return x.p!==curPath;}).slice(0,3);
+        var rBar=document.getElementById('uxRecentBar');
+        if(rBar&&showList.length){
+          rBar.innerHTML='<span class="ux-recent-label">🕘 Vistos recentemente:</span>'+showList.map(function(x){
+            var safeT=String(x.t||'').replace(/[<>&"]/g,'');
+            return '<a class="ux-recent-chip" href="'+x.p+'">'+safeT+'</a>';
+          }).join('');
+          rBar.classList.add('is-ready');
+        }
+      }catch(_e){}
+
+      // Progressive Scroll-Reveal strictly for below-the-fold cards (protects LCP = 100%)
+      if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        var vh=window.innerHeight||800;
+        var io=new IntersectionObserver(function(entries){
+          entries.forEach(function(en){
+            if(en.isIntersecting){
+              en.target.classList.add('is-in');
+              io.unobserve(en.target);
+            }
+          });
+        },{rootMargin:'0px 0px -30px 0px',threshold:0.06});
+        document.querySelectorAll('.news-card,.map-card,.sale-feature-card').forEach(function(card){
+          var rect=card.getBoundingClientRect();
+          if(rect.top>vh*1.02){
+            card.classList.add('ux-reveal');
+            io.observe(card);
+          }
+        });
+      }
     })();
   </script>
 </body>
@@ -1408,13 +1730,19 @@ const renderServiceGrid = (cityRaw) =>
   }).join('');
 
 const homeBody = `
+  <div class="ux-quick-jumps" aria-label="Atalhos rápidos">
+    <a class="ux-jump-pill" href="#ultimas">⚡ Últimas em Tempo Real</a>
+    <a class="ux-jump-pill ux-jump-pill-gold" href="#ofertas-agro">🛒 Ofertas Agro &amp; Pesca (+150 Itens)</a>
+    <a class="ux-jump-pill" href="#servicos">📍 Mozarlândia no Google Maps</a>
+    <a class="ux-jump-pill" href="#regioes">🏙️ Cidades Raio 300 km</a>
+  </div>
   <div id="searchStatus" class="search-status"></div>
 
   <section class="fold-matrix">
     <div class="fold-main">
       <div class="hero-pair">
         <a href="/${lead.slug}" class="lead-story" data-searchable="1">
-          <img src="${esc(lead.image)}" alt="${esc(lead.title)}">
+          <img src="${esc(lead.image)}" alt="${esc(lead.title)}" fetchpriority="high" decoding="async">
           <div class="lead-overlay">
             <span class="ed-tag">${esc(lead.category)}</span>
             <h2>${esc(lead.title)}</h2>
@@ -1615,12 +1943,19 @@ for (const a of articles) {
     publisher: { '@type': 'Organization', name: SITE.name },
   };
   const related = articles.filter((x) => x.slug !== a.slug).slice(0, 4);
+  const nextRead = related[0] || null;
+  const wordCount = stripResidualHtml(`${a.description || ''} ${a.html || ''}`).split(/\s+/).filter(Boolean).length;
+  const readMins = Math.max(1, Math.round(wordCount / 185));
   const aBody = `
     <div class="fold-matrix" style="margin-top:20px;">
       <article style="min-width:0;">
         <p style="margin:0 0 10px;font-size:.82rem;color:var(--muted);"><a href="/" style="color:var(--olive-main);font-weight:800;text-decoration:none;">Início</a> &rsaquo; <a href="/editorias/${a.categorySlug}" style="color:var(--olive-main);font-weight:800;text-decoration:none;">${esc(a.category)}</a></p>
-        <span class="ed-tag">${esc(a.category)}</span>
-        <h1 style="margin:10px 0 10px;font-size:clamp(1.55rem,2.8vw,2.15rem);line-height:1.16;letter-spacing:-.4px;">${esc(a.title)}</h1>
+        <div class="ux-trust-strip">
+          <span class="ed-tag">${esc(a.category)}</span>
+          <span class="ux-trust-badge">✅ Fonte Oficial Verificada</span>
+          <span class="ux-readtime-badge">⏱️ Leitura: ${readMins} min</span>
+        </div>
+        <h1 style="margin:6px 0 10px;font-size:clamp(1.55rem,2.8vw,2.15rem);line-height:1.16;letter-spacing:-.4px;">${esc(a.title)}</h1>
         <p style="color:var(--text-soft);font-size:1.04rem;line-height:1.5;margin:0 0 12px;">${esc(a.description)}</p>
         <p style="font-size:.83rem;color:var(--muted);border-bottom:1px solid var(--border);padding-bottom:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
           ${CLOCK_SVG} <span>${esc(a.relTime)} (${esc(a.publishedAt)}) &bull; <strong>Créditos / Fonte Oficial:</strong> <a href="${esc(a.sourceUrl)}" target="_blank" rel="noopener nofollow" style="color:var(--olive-main);font-weight:800;">${esc(a.source)} &nearr;</a></span>
@@ -1629,14 +1964,18 @@ for (const a of articles) {
         <div class="share-bar">
           <a class="share-btn" style="background:#16A34A;" href="${waShare}" target="_blank" rel="noopener">📲 Compartilhar no WhatsApp</a>
           <a class="share-btn" style="background:#1877F2;" href="${fbShare}" target="_blank" rel="noopener">👍 Compartilhar no Facebook</a>
+          <button type="button" class="share-btn" style="background:var(--olive-main);border:0;cursor:pointer;" data-copy-url="${esc(fullArticleUrl)}">🔗 Copiar Link</button>
+          <a class="share-btn" style="background:#CA8A04;color:#FFF;" href="#ofertas-agro">🛒 Ver Ofertas Agro</a>
         </div>
 
         <figure style="margin:14px 0;">
-          <img src="${esc(a.image)}" alt="${esc(a.title)}" style="width:100%;max-height:440px;object-fit:cover;border-radius:5px;border:1px solid var(--border);display:block;">
+          <img src="${esc(a.image)}" alt="${esc(a.title)}" fetchpriority="high" decoding="async" style="width:100%;max-height:440px;object-fit:cover;border-radius:5px;border:1px solid var(--border);display:block;">
           <figcaption style="font-size:.76rem;color:var(--muted);margin-top:5px;">📸 Imagem original / Reprodução creditada: <strong>${esc(a.source)}</strong></figcaption>
         </figure>
 
         <div style="font-size:1.02rem;line-height:1.75;color:#1F2937;">${a.html}</div>
+
+        ${nextRead ? `<div class="ux-next-read"><div><small style="display:block;font-weight:800;color:var(--muted);text-transform:uppercase;font-size:.7rem;">👉 Continue Lendo no M1</small><a href="/${nextRead.slug}">${esc(nextRead.title)} &rarr;</a></div><span class="ed-tag">${esc(nextRead.category)}</span></div>` : ''}
 
         ${renderCommercialShowcase('article')}
 
