@@ -1475,6 +1475,15 @@ const layout = (title, desc, canonicalPath, bodyHtml, extraHead = '') => `<!DOCT
 
   <main class="container">
     <div id="uxRecentBar" class="ux-recent-bar" aria-label="Vistos recentemente"></div>
+    ${(() => {
+      const sp = path.join(process.cwd(), 'calendario-sazonal.json');
+      if (!fs.existsSync(sp)) return '';
+      const list = JSON.parse(fs.readFileSync(sp, 'utf8').replace(/^\uFEFF/, ''));
+      const md = new Date().toISOString().slice(5, 10);
+      const ev = list.find((x) => x.start <= x.end ? (md >= x.start && md <= x.end) : (md >= x.start || md <= x.end));
+      if (!ev || !Array.isArray(ev.products) || !ev.products.length) return '';
+      return `<section style="margin:14px 0 8px;padding:14px 16px;border-radius:8px;background:linear-gradient(135deg,#173310,#244D19);border:2px solid #FACC15;color:#fff;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;"><strong style="color:#FACC15;font-size:.82rem;">📅 ${esc(ev.badge)}</strong><small style="opacity:.88;">${esc(ev.title)}</small></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;">${ev.products.map((p) => `<article style="background:#fff;color:#111;border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:6px;"><img src="${esc(p.foto)}" alt="${esc(p.titulo)}" style="width:100%;height:140px;object-fit:contain;" loading="lazy"><span style="font-size:.68rem;font-weight:800;color:#14532D;text-transform:uppercase;">${esc(p.categoria)}</span><strong style="font-size:.84rem;line-height:1.3;">${esc(p.titulo)}</strong><a style="margin-top:auto;display:inline-block;text-align:center;background:#15803D;color:#fff;font-weight:800;font-size:.8rem;padding:8px 10px;border-radius:5px;text-decoration:none;" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer sponsored nofollow">${esc(ev.cta)} &nearr;</a></article>`).join('')}</div></section>`;
+    })()}
     ${bodyHtml}
   </main>
   <div id="ux-toast" role="status" aria-live="polite"></div>
